@@ -13,6 +13,6 @@ You are starting the build of Daily Circuit from a prepared handover in this fol
 5. Update the "Current state" section of `CLAUDE.md` with the Flutter version, pinned packages and spike results. Commit.
 6. Report: what passed, what failed with the actual output, and what you verified by running it versus what you only wrote.
 
-Then continue with M1 and M2. M2 is a vertical slice: Dictation only, built to the full standard in `docs/07-experience-and-motion.md`. Stop after M2 and wait for me to play it and approve the standard. Only then continue with M3 and M4. After each milestone: run its acceptance checks, update `CLAUDE.md`, commit, and give me the same three-part report before starting the next.
+Then continue with M1 and M2. M2 is a vertical slice: Dictation only, built to the full standard in `docs/07-experience-and-motion.md`. Stop after M2 and wait for me to play it and approve the standard. Only then continue with M3, M4 and M5. After each milestone: run its acceptance checks, update `CLAUDE.md`, commit, and give me the same three-part report before starting the next.
 
 Rules that matter most: all scoring and scheduling rules go in `packages/core` with unit tests; nothing copies a specific existing app's games, names or content; no network calls; durations and curves come only from the motion tokens; reduced motion always works; ask me before adding any dependency not listed in `docs/04-architecture.md`.

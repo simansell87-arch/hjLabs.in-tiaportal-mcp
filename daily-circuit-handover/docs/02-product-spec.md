@@ -26,7 +26,9 @@ Extra practice of any event is always available under **Skills**, but never requ
 | Screen | Content | Primary action |
 |---|---|---|
 | Onboarding (first run) | Focus skill, routine anchor and time, placement round | Start |
-| Today | Streak number, ten-week run strip, three event lanes with status, word of the day | Start or continue |
+| Today | Streak number, ten-week run strip, three event lanes with status, the current programme's next session, word of the day | Start or continue |
+| Programmes | The five programmes, the one in progress, baselines and retests | Start a session |
+| Journal | Decision journal entries and those due for review | Add or review |
 | Event | One event in play | Answer |
 | Result | Score, level change, misses with corrections | Next event |
 | Skills | One card per skill: level 1 to 10, trend line, practise buttons | Practise |
@@ -34,7 +36,7 @@ Extra practice of any event is always available under **Skills**, but never requ
 | Insights | Weekly view: level changes, accuracy against target, fluency, most common mistakes | None |
 | Settings | Reminder time, anchor text, session length (3, 4 or 5), focus skill, voice, export and import | Save |
 
-Navigation: three destinations (Today, Skills, Notebook) plus Settings. Insights opens from Skills. Bottom bar on iPhone, side rail on Mac and Windows at widths of 700 px and above.
+Navigation: four destinations (Today, Programmes, Skills, Notebook) plus Settings. Insights opens from Skills; the Journal opens from Programmes. Bottom bar on iPhone, side rail on Mac and Windows at widths of 700 px and above.
 
 ## 4. Skills and events (version 1)
 
@@ -47,9 +49,13 @@ Navigation: three destinations (Today, Skills, Notebook) plus Settings. Insights
 | Maths | Sixty | Typed digits | Generated |
 | Memory | Span | Typed digits | Generated |
 
-Full rules for each are in `03-game-specs.md`; how each looks and moves is in `07-experience-and-motion.md` section 6. Six more events (Recall, Echo, Ballpark, Shades, Pairs, Stress) follow in milestone 7: `08-advanced-engine.md` section 9.
+Full rules for each are in `03-game-specs.md`; how each looks and moves is in `07-experience-and-motion.md` section 6. Six more events (Recall, Echo, Ballpark, Shades, Pairs, Stress) follow in milestone 8: `08-advanced-engine.md` section 9.
 
-Milestone 7 also adds the evidence-based parts from `09-raising-intelligence.md`: a **Reasoning** skill (Odds, Flaw, Sure, and the optional Chain), a **Speed** skill (Glance, with a ten-week Speed block), the **Learn track** for the user's own study material, the sleep and activity log, the four-weekly **transfer check**, and the "What the evidence says" page.
+The app also carries the evidence-based parts from `09-raising-intelligence.md`: a **Reasoning** skill (Odds, Flaw, Sure, and the experimental Chain), a **Speed** skill (Glance), the **Learn track** for the user's own study material, the four-weekly **transfer check**, and the "What the evidence says" page. Sleep is not logged; the owner tracks it with a wearable.
+
+### Programmes
+
+The owner's stated aim is better recall, pattern recognition, decision making and absorbing of information. Those are trained by **programmes** (`10-ability-training.md`): Palace, Digest, Decide, Patterns and the Speed block. A programme session is 10 to 30 minutes and sits beside the five-minute circuit, one programme at a time. Today shows both: the circuit, and the current programme's next session. The streak depends on the circuit only, unless the owner chooses to include the programme.
 
 ## 5. Choosing the day's session
 

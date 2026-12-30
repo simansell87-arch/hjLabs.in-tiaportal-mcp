@@ -80,6 +80,8 @@ All original. If the owner finds any of these too close to a game they know from
 - **Sixty.** A ring drains over the sixty seconds. Each solved sum flies up into a tally. The last ten seconds pulse once a second. No sudden ending: the ring closes, then the result.
 - **Span.** Digits arrive on a split-flap display. Recall is typed onto the same flaps; a right string ripples green, a wrong one flips to show the true string.
 
+Events and programmes specified in `09-raising-intelligence.md` and `10-ability-training.md` get their presentation designed when they are built, to this same bar. Programme sessions are longer and calmer than circuit events: less celebration, more focus, no countdown pressure outside timed drills.
+
 ## 7. Sound
 
 - About ten short sounds: key tap, right, wrong, run step, tick, round end, level up, day complete, token used, button.

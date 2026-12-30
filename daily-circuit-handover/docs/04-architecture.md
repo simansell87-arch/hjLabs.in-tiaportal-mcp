@@ -50,7 +50,7 @@ Pin exact versions after reading each package's page on the day. Versions in bra
 | Reminders | `flutter_local_notifications` (22.x seen) | Needs Flutter 3.38.1 or newer. Windows limits in section 6 |
 | Time zones | `timezone` | Required by zoned scheduling. Verify |
 | File export | `file_picker` or `share_plus` | Verify platform support before choosing |
-| iPhone widget | `home_widget` | Milestone 6 only |
+| iPhone widget | `home_widget` | Milestone 7 only |
 | Motion | `flutter_animate` (4.5.2 seen) | Chains and staggering. Most motion uses Flutter's own framework |
 | Sound effects | `flutter_soloud` | Low latency; spike in M0. `audioplayers` is the fallback |
 | Review scheduling | `fsrs` (2.0.1 seen) | Pure Dart, lives in `packages/core`. Check licence and upkeep first |
@@ -73,7 +73,11 @@ SQLite through drift. All primary keys are UUID strings so that data from two de
 | `mistakes` | attempt_id, tag | Classified kind of error per wrong attempt |
 | `decks`, `cards` | id, deck_id, front, back, source, added_utc | The Learn track's own material |
 | `confidence` | attempt_id, stated_pct | Stated confidence for calibration |
-| `daily_log` | day, sleep_hours, active | Optional sleep and activity log |
+| `routes`, `loci` | id, route_id, position, label | Memory palace routes |
+| `palace_lists` | id, at_utc, words_json, recalled_json, delay | Palace study lists with immediate and delayed recall |
+| `texts`, `digests` | id, title, body, recall_text, key_points_json, explanations_json, at_utc | Digest sessions; never leave the device |
+| `decisions` | id, made_utc, question, options_json, expected, confidence_pct, opposite_case, review_day, outcome, reviewed_utc | Decision journal |
+| `programmes` | id, kind, started_day, sessions_done, baseline_json | The programme in progress and its baselines |
 | `checks` | id, at_utc, family, score, refresh_hz | Transfer check and Glance threshold results |
 | `carry` | event, item_id, added_utc | Items to bring back in bank-based events |
 | `day_plans` | day, events_json, created_utc | The plan fixed for each day |
@@ -135,8 +139,8 @@ Generators take a `Random` argument so tests can seed them. Every rule that depe
 | Windows reminders are weaker than Apple's | Schedule ahead; verify current package behaviour in milestone 0 |
 | No good British voice installed on Windows | Detect, tell the user how to add one in Windows settings, fall back to text hints |
 | Free Apple signing expires on the iPhone | Decide on the paid membership (open decision 4) |
-| The seed content runs out in about two weeks | Milestone 8 expands it; see counts in `06-content-guide.md` |
+| The seed content runs out in about two weeks | Milestone 9 expands it; see counts in `06-content-guide.md` |
 | Intel MacBook Pro | Check the chip first; Flutter is phasing out Intel macOS |
 | Animation quality drifts towards plain forms | The owner sign-off gate at M2 and the budgets in `07-experience-and-motion.md` |
-| A 60 Hz Windows laptop shows stutter the Mac hides | Record traces on the laptop itself in M5 |
+| A 60 Hz Windows laptop shows stutter the Mac hides | Record traces on the laptop itself in M6 |
 | The rating engine misbehaves with little data | Simple fallback rules stay available behind the same interface |

@@ -9,11 +9,11 @@
 | `content/usage.json` | 42 sentences | 10 | 4 rounds |
 | `content/trim.json` | 28 sentences | 6 | 4 rounds |
 
-This is a seed, enough to build and test with. Items repeat once a bank is used up, which is acceptable for testing and not for daily use. Milestone 8 expands the banks.
+This is a seed, enough to build and test with. Items repeat once a bank is used up, which is acceptable for testing and not for daily use. Milestone 9 expands the banks.
 
 All items were written for this project. A script checked them for structure (word pattern, one gap per sentence, three distinct wrong options, no duplicate ids). **Nobody other than the author has proofread them.** The owner should read through each file once.
 
-## Targets for milestone 8
+## Targets for milestone 9
 
 | Bank | Target | Why |
 |---|---|---|
@@ -76,8 +76,8 @@ All items were written for this project. A script checked them for structure (wo
 
 ## Using Claude to draft more items
 
-Drafting with Claude is fine for milestone 8, with a person reviewing. Ask for small batches (20 at a time), give it this guide, the schema and the list of words already used, run the validator, then read every item. For spelling, check each word against a dictionary: a confidently misspelled "correct" word would teach the wrong thing.
+Drafting with Claude is fine for milestone 9, with a person reviewing. Ask for small batches (20 at a time), give it this guide, the schema and the list of words already used, run the validator, then read every item. For spelling, check each word against a dictionary: a confidently misspelled "correct" word would teach the wrong thing.
 
 ## Banks still to be defined
 
-The Reasoning events (Odds, Flaw, Sure), the Learn starter deck and the six events in `08-advanced-engine.md` section 9 have no content yet. Before building each, add its schema and validator checks to this guide. Rules that already apply: Odds answers are computed in code or verified by hand with the working stored in the item; every Sure statement stores a source and must not be something that changes over time; Flaw items include one sound argument in six.
+The Reasoning events (Odds, Flaw, Sure), the Learn starter deck, the programmes in `10-ability-training.md` (Palace word list, Digest passages, Decide lessons and cases) and the six events in `08-advanced-engine.md` section 9 have no content yet. Before building each, add its schema and validator checks to this guide. Rules that already apply: Odds answers are computed in code or verified by hand with the working stored in the item; every Sure statement stores a source and must not be something that changes over time; Flaw items include one sound argument in six.

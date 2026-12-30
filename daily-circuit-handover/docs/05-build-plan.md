@@ -76,16 +76,29 @@ Accept: a full day's session can be played on Mac with the keyboard only and in 
 
 Accept: product spec acceptance criteria 1, 2, 5 and 6 pass on Mac and the iPhone simulator.
 
-### M5 Windows pass (Windows)
+### M5 First programmes and reasoning (Mac)
+
+The owner's main aim. Build in this order, each to the standard set at M2:
+
+1. The Learn track and its starter deck (`09-raising-intelligence.md` section 3.1).
+2. **Palace**: baseline, route building, place-and-walk, delayed recall, retests (`10-ability-training.md` section 3).
+3. **Digest**: read, recite, review, explain, keep, check later (`10` section 4).
+4. Odds, Flaw and Sure, with their content schemas added to `06-content-guide.md` first (`09` sections 3.2 to 3.4).
+5. The **decision journal** and the Decide programme's lessons (`10` section 5).
+6. The Programmes screen, the programme slot on Today, and the "What the evidence says" page (`09` section 3.8).
+
+Accept: a Palace session, a Digest session and a journal entry with a later review can each be completed on Mac and in the iOS simulator; baselines are stored and a retest shows beside them; every generated problem type has unit tests proving its answer; every Sure statement stores a source; pasted texts and journal entries appear in no log; no screen makes a claim missing from `09` or `10`.
+
+### M6 Windows pass (Windows)
 
 - Pull, build, run the manual checklist below.
-- Fix only what differs on Windows: window sizing and minimum size, hover and focus states, keyboard hints, number-pad keys, voice selection, reminders, sound latency, export file dialog.
+- Fix only what differs on Windows: window sizing and minimum size, hover and focus states, keyboard hints, number-pad keys, voice selection, reminders, sound latency, export file dialog, long-text entry in Digest and the journal.
 - Check the performance budgets on the laptop's own screen.
 - Package for personal use (a release folder zip is enough; MSIX is optional).
 
 Accept: every product spec acceptance criterion passes on Windows; no change to `packages/core` behaviour without a test; changes arrive as a pull request from a `windows` branch.
 
-### M6 iPhone install and widget (Mac)
+### M7 iPhone install and widget (Mac)
 
 - Sign and install on the real iPhone. Record how long the signing lasts.
 - Haptics and the 120 Hz budget on the device.
@@ -93,32 +106,32 @@ Accept: every product spec acceptance criterion passes on Windows; no change to 
 
 Accept: reminder and widget work on the phone with the app closed.
 
-### M7 More events and the evidence-based features (Mac, then a Windows check)
+### M8 Remaining events and programmes (Mac, then a Windows check)
 
-In this order, one at a time:
+One at a time:
 
-1. Reasoning events Odds, Flaw and Sure, with their content schemas added to `06-content-guide.md` first (`09-raising-intelligence.md` sections 3.2 to 3.4).
-2. The Learn track and its starter deck (3.1).
-3. Glance and the Speed block (3.5). Verify display timing in whole frames on each device first.
-4. Sleep and activity log, transfer check, and the evidence page (3.7 to 3.9).
-5. The six events in `08-advanced-engine.md` section 9.
-6. Chain, off by default (3.6).
+1. **Patterns**: Signal, Rule and pattern decks (`10` section 6).
+2. **Glance** and the Speed block (`09` section 3.5). Verify display timing in whole frames on each device first.
+3. The transfer check (`09` section 3.7).
+4. Cases for the Decide programme (`10` section 5).
+5. Chain, labelled experimental (`09` section 3.6).
+6. The six events in `08-advanced-engine.md` section 9.
 
-Accept: each new event passes the same checks as M3 and the owner's sign-off; every generated problem type has unit tests proving its answer; every Sure statement stores a source; no screen makes a claim missing from `09-raising-intelligence.md`.
+Accept: each passes the same checks as M3 and M5 and the owner's sign-off.
 
-### M8 Content expansion (either machine)
+### M9 Content expansion (either machine)
 
-- Grow the banks to the targets in `06-content-guide.md` following its rules. Every new item passes the validator and is read by the owner before it ships.
+- Grow the banks to the targets in `06-content-guide.md` following its rules, and write the bundled Digest passages, Decide lessons and cases, and the Palace word list. Every new item passes the validator and is read by the owner before it ships.
 
-Accept: at least 60 days of new Dictation words and 30 days of each other bank at one session a day.
+Accept: at least 60 days of new Dictation words and 30 days of each other bank at one session a day; 30 Digest passages; 8 Decide lessons and 8 cases.
 
-### M9 Later
+### M10 Later
 
-Sync folder, content written by Claude with a review queue. Not planned in detail.
+Sync folder, content written by Claude with a review queue, automatic comparison of recall against the text in Digest. Not planned in detail.
 
 ## Manual checklist per platform
 
-Run after M3, M4 and M5 on each platform that milestone touches.
+Run after M3, M4, M5 and M6 on each platform that milestone touches.
 
 1. Fresh install, complete onboarding, finish the first session.
 2. Network off: finish a session.

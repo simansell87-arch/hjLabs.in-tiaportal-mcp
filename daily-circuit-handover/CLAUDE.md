@@ -6,7 +6,7 @@ Guidance for Claude Code working in this repository.
 
 Daily Circuit: a personal, offline, single-user daily trainer for spelling, vocabulary, written usage, mental arithmetic and working memory. One Flutter codebase built for iPhone and Mac (on the MacBook Pro) and for Windows (on the Windows laptop).
 
-Read `docs/` in numeric order before changing anything. `docs/02-product-spec.md` and `docs/03-game-specs.md` are the source of truth for behaviour, `docs/07-experience-and-motion.md` for how it looks, moves and sounds, `docs/08-advanced-engine.md` for difficulty, review scheduling and planning, and `docs/09-raising-intelligence.md` for what the app may claim and the features built on that evidence.
+Read `docs/` in numeric order before changing anything. `docs/02-product-spec.md` and `docs/03-game-specs.md` are the source of truth for behaviour, `docs/07-experience-and-motion.md` for how it looks, moves and sounds, `docs/08-advanced-engine.md` for difficulty, review scheduling and planning, `docs/09-raising-intelligence.md` for what the app may claim and the features built on that evidence, and `docs/10-ability-training.md` for the programmes.
 
 ## Hard rules
 
@@ -15,12 +15,13 @@ Read `docs/` in numeric order before changing anything. `docs/02-product-spec.md
 3. **No behaviour change without a test.** If a rule in `docs/03-game-specs.md` must change, change the document in the same commit.
 4. **Offline first.** No network calls in version 1. No analytics, no accounts, no backend.
 5. **Content ids are permanent.** Never renumber or reuse one.
+5a. **The owner's texts, journal entries and decks are private.** They stay in the local database, are never logged, and never leave the device except through the owner's own export.
 6. **No invented facts.** If a package's behaviour on a platform is unknown, write a spike and record the result here before depending on it.
 7. **Ask before adding a dependency** beyond those in `docs/04-architecture.md` section 3.
 8. **Motion comes from tokens.** Durations, curves and springs are defined once in `app/lib/ui/motion.dart`. No literal durations in feature code.
 9. **Reduced motion is a first-class mode.** Every animation has a cross-fade equivalent, and no information depends on an animation having played.
 10. **Performance budgets are acceptance criteria** (`docs/07-experience-and-motion.md` section 9). Measure in profile mode on real devices and record the numbers.
-11. **Honest claims only.** Nothing in the app may claim more than `docs/09-raising-intelligence.md` supports. No promise of a higher IQ. Experimental features are labelled as such.
+11. **Honest claims only.** Nothing in the app may claim more than `docs/09-raising-intelligence.md` and `docs/10-ability-training.md` support. Where a session is shorter than the research dose, the app says so. No promise of a higher IQ. Experimental features are labelled as such.
 12. **Owner sign-off gates.** Do not build events two to six before the owner approves the Dictation slice (M2).
 
 ## Commands

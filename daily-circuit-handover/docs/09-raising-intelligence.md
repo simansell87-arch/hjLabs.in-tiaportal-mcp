@@ -14,10 +14,10 @@ Nothing has been shown to reliably raise an adult's underlying general intellige
 | **Debiasing training** | A single training session (a game or a video) produced large and lasting reductions in several decision biases. Others treat this as an unusually strong result. [S3] | Moderate, few studies | Yes: Flaw |
 | **Probability and calibration training** | In a two-year forecasting tournament, brief probability training improved accuracy, calibration and resolution. [S4] | Moderate, one research programme | Yes: Odds, Sure |
 | **Commercial multi-game training** | A company-run trial reported in November 2026: 801 healthy adults, 12 weeks, greater gains than an educational comparison on a separate 12-test battery. Not independently replicated; the company's CEO is the corresponding author. [S5] | New, unreplicated | Informs the transfer check |
-| **Relational reasoning training** | A meta-analysis reports a moderate effect on non-verbal IQ (g = 0.57), but from few, small trials with significant limitations; one trial found 8.9 points against a chess control with 49 people. [S6] | Promising, weak | Optional, labelled experimental: Chain |
+| **Relational reasoning training** | A meta-analysis reports a moderate effect on non-verbal IQ (g = 0.57), but from few, small trials with significant limitations; one trial found 8.9 points against a chess control with 49 people. [S6] | Promising, weak | Yes, labelled experimental: Chain |
 | **Working-memory training (n-back)** | People improve at the trained task. Against active controls, transfer to fluid intelligence is near zero. [S7] | Evidence against | No |
-| **Physical exercise** | An umbrella review of 109 trials in healthy people found the cognitive benefit small and, after correcting for publication bias, negligible. It says nothing about health benefits, which are a separate matter. [S8] | Inconclusive for cognition | Optional log only |
-| **Sleep** | Short-term sleep loss strongly increases lapses of attention (effect about -0.78) and affects reasoning accuracy much less. One extra hour of restriction a night for six nights reduced working-memory capacity in one trial. This is about not losing performance, not gaining above your normal. [S9] | Good, protective | Yes: sleep log |
+| **Physical exercise** | An umbrella review of 109 trials in healthy people found the cognitive benefit small and, after correcting for publication bias, negligible. It says nothing about health benefits, which are a separate matter. [S8] | Inconclusive for cognition | No |
+| **Sleep** | Short-term sleep loss strongly increases lapses of attention (effect about -0.78) and affects reasoning accuracy much less. One extra hour of restriction a night for six nights reduced working-memory capacity in one trial. This is about not losing performance, not gaining above your normal. [S9] | Good, protective | No. The owner already tracks sleep with a wearable |
 | **Early-childhood programmes** | Gains mostly fade within a year or two after the programme ends. [S10] | Good | Design lesson only |
 
 ## 2. What that means for the design [A]
@@ -25,14 +25,14 @@ Nothing has been shown to reliably raise an adult's underlying general intellige
 1. **Keep learning hard, real material.** The best-supported route is education, so the app should support genuine study, not replace it.
 2. **Train reasoning directly.** Thinking about evidence, probability and your own confidence can be taught, and the gains are in exactly the skills that make someone reason better day to day.
 3. **Add a speed-of-processing event,** because it has the only long-term outcome evidence, while being honest that the evidence comes from people over 65 and a larger training dose.
-4. **Protect what you have.** Track sleep against performance so the effect is visible in your own data.
+4. **Sleep is left to the owner,** who already tracks it with a wearable. The app does not log it.
 5. **Keep going.** Gains fade when the activity stops. The daily routine is the mechanism, not a nicety.
 6. **Test yourself honestly.** Measure, on tasks you never practise, whether anything is transferring.
 7. **Leave out what the evidence is against.** No n-back, and no claim of a higher IQ.
 
 ## 3. New parts of the app
 
-These add a **Reasoning** skill and a **Speed** skill, and three features. They belong to build milestone M7 unless stated. Each new bank needs its schema added to `06-content-guide.md` and items checked by the owner before use.
+These add a **Reasoning** skill and a **Speed** skill, and three features. Their place in the build is set out in `05-build-plan.md`. Training aimed at recall, pattern recognition, decision making and absorbing information is in `10-ability-training.md`. Each new bank needs its schema added to `06-content-guide.md` and items checked by the owner before use.
 
 ### 3.1 Learn track (education)
 
@@ -80,29 +80,23 @@ These add a **Reasoning** skill and a **Speed** skill, and three features. They 
 
 - Three-term and four-term relation problems with made-up words, against a clock: "Zel is taller than Mip. Mip is taller than Dax. Is Dax taller than Zel?"
 - Relations: more and less, before and after, same and opposite. Generated, with the answer computed in code.
-- Off by default. The settings entry says: "Experimental. Early studies suggest gains on reasoning tests; the trials are small."
+- Included in the rotation, and marked in the app wherever it appears: "Experimental. Early studies suggest gains on reasoning tests; the trials are small."
 
-### 3.7 Sleep and activity log
-
-- One optional question at the start of the day's session: hours slept last night (a slider), and whether you were active yesterday (yes or no).
-- Insights shows your own scores on days after short and normal sleep. It reports a difference only after at least 20 days of each.
-- No advice beyond showing the data.
-
-### 3.8 Transfer check
+### 3.7 Transfer check
 
 - Every four weeks the app offers a 6-minute check made of task types that never appear in daily sessions: number series, syllogisms, and rotated grid patterns (is this the same shape, turned?), all generated in code so that no item repeats.
 - Results are plotted over time on their own chart, labelled "tasks you do not practise".
 - The app states that scores on any test rise a little just from taking it again, so a small rise proves nothing; a rise that keeps growing across many checks is worth noticing.
 - This is the app's own answer to "is it working beyond the games?", from the user's data.
 
-### 3.9 "What the evidence says" page
+### 3.8 "What the evidence says" page
 
 A plain page in Settings with the table from section 1 in short form and the sources. Every claim the app makes anywhere must be supported by this document.
 
 ## 4. Considered and left out
 
 - **N-back and other working-memory trainers.** Evidence is against transfer [S7].
-- **Exercise coaching.** Good for health; for cognition in healthy adults the evidence is inconclusive [S8]. A yes or no log only.
+- **Exercise and sleep tracking.** The owner's wearable covers both. For cognition in healthy adults the exercise evidence is inconclusive [S8]; sleep protects performance [S9].
 - **Supplements, stimulation devices, diets.** Outside an app's remit and not researched here.
 - **IQ-test-style puzzles as daily practice.** Practising matrix puzzles raises scores on matrix puzzles. They are used only in the transfer check, unpractised, for that reason.
 

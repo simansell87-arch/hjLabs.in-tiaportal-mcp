@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "locale": "en-GB",
+  "items": [
+    {
+      "id": "sp-separate",
+      "word": "separate",
+      "level": 1,
+      "meaning": "to set or keep apart"
+    },
+    {
+      "id": "sp-definitely",
+      "word": "definitely",
+      "level": 1,
+      "meaning": "without any doubt"
+    },
+    {
+      "id": "sp-necessary",
+      "word": "necessary",
+      "level": 1,
+      "meaning": "needed; essential"
+    },
+    {
+      "id": "sp-receive",
+      "word": "receive",
+      "level": 1,
+      "meaning": "to be given something"
+    },
+    {
+      "id": "sp-believe",
+      "word": "believe",
+      "level": 1,
+      "meaning": "to accept as true"
+    },
+    {
+      "id": "sp-calendar",
+      "word": "calendar",
+      "level": 1,
+      "meaning": "a chart of days and months"
+    },
+    {
+      "id": "sp-embarrass",
+      "word": "embarrass",
+      "level": 1,
+      "meaning": "to make someone feel awkward or ashamed"
+    },
+    {
+      "id": "sp-occurred",
+      "word": "occurred",
+      "level": 1,
+      "meaning": "happened"
+    },
+    {
+      "id": "sp-beginning",
+      "word": "beginning",
+      "level": 1,
+      "meaning": "the start of something"
+    },
+    {
+      "id": "sp-government",
+      "word": "government",
+      "level": 1,
+      "meaning": "the body that runs a country"
+    },
+    {
+      "id": "sp-tomorrow",
+      "word": "tomorrow",
+      "level": 1,
+      "meaning": "the day after today"
+    },
+    {
+      "id": "sp-argument",
+      "word": "argument",
+      "level": 1,
+      "meaning": "a reasoned case, or a quarrel"
+    },
+    {
+      "id": "sp-weird",
+      "word": "weird",
+      "level": 1,
+      "meaning": "strange, uncanny"
+    },
+    {
+      "id": "sp-business",
+      "word": "business",
+      "level": 1,
+      "meaning": "trade, or a company"
+    },
+    {
+      "id": "sp-address",
+      "word": "address",
+      "level": 1,
+      "meaning": "where someone lives; to speak to"
+    },
+    {
+      "id": "sp-surprise",
+      "word": "surprise",
+      "level": 1,
+      "meaning": "something unexpected"
+    },
+    {
+      "id": "sp-library",
+      "word": "library",
+      "level": 1,
+      "meaning": "a place that lends books"
+    },
+    {
+      "id": "sp-grateful",
+      "word": "grateful",
+      "level": 1,
+      "meaning": "thankful"
+    },
+    {
+      "id": "sp-successful",
+      "word": "successful",
+      "level": 1,
+      "meaning": "having achieved the aim"
+    },
+    {
+      "id": "sp-temperature",
+      "word": "temperature",
+      "level": 1,
+      "meaning": "how hot or cold something is"
+    },
+    {
+      "id": "sp-accommodate",
+      "word": "accommodate",
+      "level": 2,
+      "meaning": "to provide room for"
+    },
+    {
+      "id": "sp-achieve",
+      "word": "achieve",
+      "level": 2,
+      "meaning": "to reach a goal"
+    },
+    {
+      "id": "sp-conscience",
+      "word": "conscience",
+      "level": 2,
+      "meaning": "the inner sense of right and wrong"
+    },
+    {
+      "id": "sp-conscious",
+      "word": "conscious",
+      "level": 2,
+      "meaning": "awake and aware"
+    },
+    {
+      "id": "sp-maintenance",
+      "word": "maintenance",
+      "level": 2,
+      "meaning": "the work of keeping something in good order"
+    },
+    {
+      "id": "sp-occasion",
+      "word": "occasion",
+      "level": 2,
+      "meaning": "a particular event or time"
+    },
+    {
+      "id": "sp-privilege",
+      "word": "privilege",
+      "level": 2,
+      "meaning": "a special right or advantage"
+    },
+    {
+      "id": "sp-recommend",
+      "word": "recommend",
+      "level": 2,
+      "meaning": "to suggest as good"
+    },
+    {
+      "id": "sp-rhythm",
+      "word": "rhythm",
+      "level": 2,
+      "meaning": "a regular repeated pattern of beats"
+    },
+    {
+      "id": "sp-possession",
+      "word": "possession",
+      "level": 2,
+      "meaning": "something owned"
+    },
+    {
+      "id": "sp-independent",
+      "word": "independent",
+      "level": 2,
+      "meaning": "not relying on others"
+    },
+    {
+      "id": "sp-existence",
+      "word": "existence",
+      "level": 2,
+      "meaning": "the state of being"
+    },
+    {
+      "id": "sp-guarantee",
+      "word": "guarantee",
+      "level": 2,
+      "meaning": "a firm promise that something will happen"
+    },
+    {
+      "id": "sp-harass",
+      "word": "harass",
+      "level": 2,
+      "meaning": "to pester repeatedly"
+    },
+    {
+      "id": "sp-noticeable",
+      "word": "noticeable",
+      "level": 2,
+      "meaning": "easy to see"
+    },
+    {
+      "id": "sp-perseverance",
+      "word": "perseverance",
+      "level": 2,
+      "meaning": "steady effort despite difficulty"
+    },
+    {
+      "id": "sp-millennium",
+      "word": "millennium",
+      "level": 2,
+      "meaning": "a period of a thousand years"
+    },
+    {
+      "id": "sp-questionnaire",
+      "word": "questionnaire",
+      "level": 2,
+      "meaning": "a set of written questions"
+    },
+    {
+      "id": "sp-threshold",
+      "word": "threshold",
+      "level": 2,
+      "meaning": "the point at which something begins"
+    },
+    {
+      "id": "sp-exaggerate",
+      "word": "exaggerate",
+      "level": 2,
+      "meaning": "to make something seem larger than it is"
+    },
+    {
+      "id": "sp-parallel",
+      "word": "parallel",
+      "level": 2,
+      "meaning": "side by side and never meeting"
+    },
+    {
+      "id": "sp-committee",
+      "word": "committee",
+      "level": 2,
+      "meaning": "a group appointed to decide or act"
+    },
+    {
+      "id": "sp-relevant",
+      "word": "relevant",
+      "level": 2,
+      "meaning": "closely connected to the matter"
+    },
+    {
+      "id": "sp-vacuum",
+      "word": "vacuum",
+      "level": 2,
+      "meaning": "a space with no matter in it"
+    },
+    {
+      "id": "sp-acquire",
+      "word": "acquire",
+      "level": 2,
+      "meaning": "to come to have"
+    },
+    {
+      "id": "sp-apparent",
+      "word": "apparent",
+      "level": 2,
+      "meaning": "clearly seen or understood"
+    },
+    {
+      "id": "sp-liaison",
+      "word": "liaison",
+      "level": 3,
+      "meaning": "a link or go-between"
+    },
+    {
+      "id": "sp-supersede",
+      "word": "supersede",
+      "level": 3,
+      "meaning": "to take the place of"
+    },
+    {
+      "id": "sp-idiosyncrasy",
+      "word": "idiosyncrasy",
+      "level": 3,
+      "meaning": "a personal quirk"
+    },
+    {
+      "id": "sp-acquiesce",
+      "word": "acquiesce",
+      "level": 3,
+      "meaning": "to agree without protest"
+    },
+    {
+      "id": "sp-conscientious",
+      "word": "conscientious",
+      "level": 3,
+      "meaning": "careful to do things properly"
+    },
+    {
+      "id": "sp-bureaucracy",
+      "word": "bureaucracy",
+      "level": 3,
+      "meaning": "administration by many officials and rules"
+    },
+    {
+      "id": "sp-mischievous",
+      "word": "mischievous",
+      "level": 3,
+      "meaning": "playfully troublesome"
+    },
+    {
+      "id": "sp-onomatopoeia",
+      "word": "onomatopoeia",
+      "level": 3,
+      "meaning": "a word that sounds like what it names"
+    },
+    {
+      "id": "sp-pharaoh",
+      "word": "pharaoh",
+      "level": 3,
+      "meaning": "a ruler of ancient Egypt"
+    },
+    {
+      "id": "sp-sacrilegious",
+      "word": "sacrilegious",
+      "level": 3,
+      "meaning": "showing disrespect to something sacred"
+    },
+    {
+      "id": "sp-minuscule",
+      "word": "minuscule",
+      "level": 3,
+      "meaning": "extremely small"
+    },
+    {
+      "id": "sp-inoculate",
+      "word": "inoculate",
+      "level": 3,
+      "meaning": "to vaccinate"
+    },
+    {
+      "id": "sp-desiccate",
+      "word": "desiccate",
+      "level": 3,
+      "meaning": "to dry out completely"
+    },
+    {
+      "id": "sp-fluorescent",
+      "word": "fluorescent",
+      "level": 3,
+      "meaning": "glowing under light; very bright"
+    },
+    {
+      "id": "sp-hierarchy",
+      "word": "hierarchy",
+      "level": 3,
+      "meaning": "a system of ranks"
+    },
+    {
+      "id": "sp-camaraderie",
+      "word": "camaraderie",
+      "level": 3,
+      "meaning": "friendship within a group"
+    },
+    {
+      "id": "sp-entrepreneur",
+      "word": "entrepreneur",
+      "level": 3,
+      "meaning": "a person who starts businesses"
+    },
+    {
+      "id": "sp-surveillance",
+      "word": "surveillance",
+      "level": 3,
+      "meaning": "close watching"
+    },
+    {
+      "id": "sp-silhouette",
+      "word": "silhouette",
+      "level": 3,
+      "meaning": "a dark outline against a lighter background"
+    },
+    {
+      "id": "sp-reconnaissance",
+      "word": "reconnaissance",
+      "level": 3,
+      "meaning": "a survey to gather information"
+    },
+    {
+      "id": "sp-ubiquitous",
+      "word": "ubiquitous",
+      "level": 3,
+      "meaning": "found everywhere"
+    },
+    {
+      "id": "sp-paraphernalia",
+      "word": "paraphernalia",
+      "level": 3,
+      "meaning": "assorted equipment"
+    },
+    {
+      "id": "sp-colonel",
+      "word": "colonel",
+      "level": 3,
+      "meaning": "a senior army officer"
+    },
+    {
+      "id": "sp-rendezvous",
+      "word": "rendezvous",
+      "level": 3,
+      "meaning": "an arranged meeting"
+    },
+    {
+      "id": "sp-connoisseur",
+      "word": "connoisseur",
+      "level": 3,
+      "meaning": "an expert judge of taste"
+    },
+    {
+      "id": "sp-occurrence",
+      "word": "occurrence",
+      "level": 3,
+      "meaning": "something that happens"
+    },
+    {
+      "id": "sp-precede",
+      "word": "precede",
+      "level": 3,
+      "meaning": "to come before"
+    }
+  ]
+}

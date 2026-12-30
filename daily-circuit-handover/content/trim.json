@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "locale": "en-GB",
+  "items": [
+    {
+      "id": "trim-001",
+      "marked": "We made {advance} plans for the visit.",
+      "cut": [
+        "advance"
+      ],
+      "result": "We made plans for the visit."
+    },
+    {
+      "id": "trim-002",
+      "marked": "Please repeat that {again}.",
+      "cut": [
+        "again"
+      ],
+      "result": "Please repeat that."
+    },
+    {
+      "id": "trim-003",
+      "marked": "The tank was {completely} empty.",
+      "cut": [
+        "completely"
+      ],
+      "result": "The tank was empty."
+    },
+    {
+      "id": "trim-004",
+      "marked": "It was an {unexpected} surprise for the whole team.",
+      "cut": [
+        "unexpected"
+      ],
+      "result": "It was an surprise for the whole team."
+    },
+    {
+      "id": "trim-005",
+      "marked": "She returned {back} to the office after lunch.",
+      "cut": [
+        "back"
+      ],
+      "result": "She returned to the office after lunch."
+    },
+    {
+      "id": "trim-006",
+      "marked": "The {end} result was a faster line.",
+      "cut": [
+        "end"
+      ],
+      "result": "The result was a faster line."
+    },
+    {
+      "id": "trim-007",
+      "marked": "We will merge the two files {together}.",
+      "cut": [
+        "together"
+      ],
+      "result": "We will merge the two files."
+    },
+    {
+      "id": "trim-008",
+      "marked": "In my {personal} opinion, the design is sound.",
+      "cut": [
+        "personal"
+      ],
+      "result": "In my opinion, the design is sound."
+    },
+    {
+      "id": "trim-009",
+      "marked": "The {past} history of the plant is well documented.",
+      "cut": [
+        "past"
+      ],
+      "result": "The history of the plant is well documented."
+    },
+    {
+      "id": "trim-010",
+      "marked": "They {both} agreed with each other.",
+      "cut": [
+        "both"
+      ],
+      "result": "They agreed with each other."
+    },
+    {
+      "id": "trim-011",
+      "marked": "The parts are {exactly} identical.",
+      "cut": [
+        "exactly"
+      ],
+      "result": "The parts are identical."
+    },
+    {
+      "id": "trim-012",
+      "marked": "Each {and} {every} worker signed the form.",
+      "cut": [
+        "and",
+        "every"
+      ],
+      "result": "Each worker signed the form."
+    },
+    {
+      "id": "trim-013",
+      "marked": "We need to plan {ahead} for next year.",
+      "cut": [
+        "ahead"
+      ],
+      "result": "We need to plan for next year."
+    },
+    {
+      "id": "trim-014",
+      "marked": "It is {absolutely} essential to isolate the supply first.",
+      "cut": [
+        "absolutely"
+      ],
+      "result": "It is essential to isolate the supply first."
+    },
+    {
+      "id": "trim-015",
+      "marked": "She has {future} plans to study abroad.",
+      "cut": [
+        "future"
+      ],
+      "result": "She has plans to study abroad."
+    },
+    {
+      "id": "trim-016",
+      "marked": "The car is blue {in} {colour}.",
+      "cut": [
+        "in",
+        "colour"
+      ],
+      "result": "The car is blue."
+    },
+    {
+      "id": "trim-017",
+      "marked": "The box was small {in} {size} and easy to carry.",
+      "cut": [
+        "in",
+        "size"
+      ],
+      "result": "The box was small and easy to carry."
+    },
+    {
+      "id": "trim-018",
+      "marked": "They entered {into} the room quietly.",
+      "cut": [
+        "into"
+      ],
+      "result": "They entered the room quietly."
+    },
+    {
+      "id": "trim-019",
+      "marked": "The level rose {up} overnight.",
+      "cut": [
+        "up"
+      ],
+      "result": "The level rose overnight."
+    },
+    {
+      "id": "trim-020",
+      "marked": "I {personally} think the plan is sound.",
+      "cut": [
+        "personally"
+      ],
+      "result": "I think the plan is sound."
+    },
+    {
+      "id": "trim-021",
+      "marked": "The {free} gift came with every order.",
+      "cut": [
+        "free"
+      ],
+      "result": "The gift came with every order."
+    },
+    {
+      "id": "trim-022",
+      "marked": "We {still} continue to see the same fault.",
+      "cut": [
+        "still"
+      ],
+      "result": "We continue to see the same fault."
+    },
+    {
+      "id": "trim-023",
+      "marked": "The {basic} fundamentals have not changed.",
+      "cut": [
+        "basic"
+      ],
+      "result": "The fundamentals have not changed."
+    },
+    {
+      "id": "trim-024",
+      "marked": "He was a {new} recruit to the team.",
+      "cut": [
+        "new"
+      ],
+      "result": "He was a recruit to the team."
+    },
+    {
+      "id": "trim-025",
+      "marked": "It was a {true} fact that nobody could deny.",
+      "cut": [
+        "true"
+      ],
+      "result": "It was a fact that nobody could deny."
+    },
+    {
+      "id": "trim-026",
+      "marked": "The plan was {first} conceived in 2019.",
+      "cut": [
+        "first"
+      ],
+      "result": "The plan was conceived in 2019."
+    },
+    {
+      "id": "trim-027",
+      "marked": "Visibility was reduced {down} to ten metres.",
+      "cut": [
+        "down"
+      ],
+      "result": "Visibility was reduced to ten metres."
+    },
+    {
+      "id": "trim-028",
+      "marked": "We collaborated {together} on the report.",
+      "cut": [
+        "together"
+      ],
+      "result": "We collaborated on the report."
+    }
+  ]
+}

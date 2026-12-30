@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "locale": "en-GB",
+  "items": [
+    {
+      "id": "use-001",
+      "sentence": "The new schedule will ___ everyone on the night shift.",
+      "correct": "affect",
+      "wrong": "effect",
+      "rule": "Affect is the verb: to influence."
+    },
+    {
+      "id": "use-002",
+      "sentence": "The change had no visible ___ on output.",
+      "correct": "effect",
+      "wrong": "affect",
+      "rule": "Effect is the noun: a result."
+    },
+    {
+      "id": "use-003",
+      "sentence": "There are ___ faults on line two than on line one.",
+      "correct": "fewer",
+      "wrong": "less",
+      "rule": "Fewer for things you can count."
+    },
+    {
+      "id": "use-004",
+      "sentence": "We used ___ energy this month.",
+      "correct": "less",
+      "wrong": "fewer",
+      "rule": "Less for an amount you cannot count."
+    },
+    {
+      "id": "use-005",
+      "sentence": "___ going to need a bigger pump.",
+      "correct": "You're",
+      "wrong": "Your",
+      "rule": "You're is short for you are."
+    },
+    {
+      "id": "use-006",
+      "sentence": "Put the meter back in ___ case.",
+      "correct": "its",
+      "wrong": "it's",
+      "rule": "Its shows belonging; it's means it is."
+    },
+    {
+      "id": "use-007",
+      "sentence": "___ been running hot all week.",
+      "correct": "It's",
+      "wrong": "Its",
+      "rule": "It's is short for it is or it has."
+    },
+    {
+      "id": "use-008",
+      "sentence": "The team left ___ tools in the van.",
+      "correct": "their",
+      "wrong": "there",
+      "rule": "Their shows belonging; there is a place."
+    },
+    {
+      "id": "use-009",
+      "sentence": "She is taller ___ her brother.",
+      "correct": "than",
+      "wrong": "then",
+      "rule": "Than compares; then is about time."
+    },
+    {
+      "id": "use-010",
+      "sentence": "Finish the test, ___ file the report.",
+      "correct": "then",
+      "wrong": "than",
+      "rule": "Then is about time; than compares."
+    },
+    {
+      "id": "use-011",
+      "sentence": "Between you and ___, the plan will not work.",
+      "correct": "me",
+      "wrong": "I",
+      "rule": "After a preposition such as between, use me."
+    },
+    {
+      "id": "use-012",
+      "sentence": "Sam and ___ wrote the procedure.",
+      "correct": "I",
+      "wrong": "me",
+      "rule": "As the subject of the verb, use I."
+    },
+    {
+      "id": "use-013",
+      "sentence": "To ___ should I send the invoice?",
+      "correct": "whom",
+      "wrong": "who",
+      "rule": "After a preposition such as to, use whom."
+    },
+    {
+      "id": "use-014",
+      "sentence": "___ left the valve open?",
+      "correct": "Who",
+      "wrong": "Whom",
+      "rule": "As the subject of the verb, use who."
+    },
+    {
+      "id": "use-015",
+      "sentence": "I could ___ eaten the whole thing.",
+      "correct": "have",
+      "wrong": "of",
+      "rule": "Could have, never could of."
+    },
+    {
+      "id": "use-016",
+      "sentence": "Please ___ that the valve is closed.",
+      "correct": "ensure",
+      "wrong": "insure",
+      "rule": "Ensure: make certain. Insure: cover against loss."
+    },
+    {
+      "id": "use-017",
+      "sentence": "Please ___ the manual on the bench.",
+      "correct": "lay",
+      "wrong": "lie",
+      "rule": "Lay takes an object: you lay something down."
+    },
+    {
+      "id": "use-018",
+      "sentence": "I need to ___ down for ten minutes.",
+      "correct": "lie",
+      "wrong": "lay",
+      "rule": "Lie takes no object: you lie down."
+    },
+    {
+      "id": "use-019",
+      "sentence": "She did ___ on the exam.",
+      "correct": "well",
+      "wrong": "good",
+      "rule": "Well is the adverb; good is the adjective."
+    },
+    {
+      "id": "use-020",
+      "sentence": "A large ___ of people attended.",
+      "correct": "number",
+      "wrong": "amount",
+      "rule": "Number for things you can count."
+    },
+    {
+      "id": "use-021",
+      "sentence": "He ___ the offer without a second thought.",
+      "correct": "accepted",
+      "wrong": "excepted",
+      "rule": "Accept: to take. Except: to leave out."
+    },
+    {
+      "id": "use-022",
+      "sentence": "Everyone came ___ the manager.",
+      "correct": "except",
+      "wrong": "accept",
+      "rule": "Except: leaving out. Accept: to take."
+    },
+    {
+      "id": "use-023",
+      "sentence": "That was a clear ___ of the rules.",
+      "correct": "breach",
+      "wrong": "breech",
+      "rule": "Breach: a break. Breech: the rear part."
+    },
+    {
+      "id": "use-024",
+      "sentence": "Take my ___: check the wiring first.",
+      "correct": "advice",
+      "wrong": "advise",
+      "rule": "Advice is the noun; advise is the verb."
+    },
+    {
+      "id": "use-025",
+      "sentence": "I would ___ you to check the wiring first.",
+      "correct": "advise",
+      "wrong": "advice",
+      "rule": "Advise is the verb; advice is the noun."
+    },
+    {
+      "id": "use-026",
+      "sentence": "The car is ___; it has not moved all week.",
+      "correct": "stationary",
+      "wrong": "stationery",
+      "rule": "Stationary: not moving. Stationery: paper and pens."
+    },
+    {
+      "id": "use-027",
+      "sentence": "He bought pens and paper from the ___ shop.",
+      "correct": "stationery",
+      "wrong": "stationary",
+      "rule": "Stationery: paper and pens. Stationary: not moving."
+    },
+    {
+      "id": "use-028",
+      "sentence": "She was the ___ of the school for ten years.",
+      "correct": "principal",
+      "wrong": "principle",
+      "rule": "Principal: the head, or main. Principle: a rule."
+    },
+    {
+      "id": "use-029",
+      "sentence": "It is a matter of ___ that we never cut corners on safety.",
+      "correct": "principle",
+      "wrong": "principal",
+      "rule": "Principle: a rule or belief. Principal: the head, or main."
+    },
+    {
+      "id": "use-030",
+      "sentence": "Don't ___ your keys.",
+      "correct": "lose",
+      "wrong": "loose",
+      "rule": "Lose: to mislay. Loose: not tight."
+    },
+    {
+      "id": "use-031",
+      "sentence": "The bolt has worked ___.",
+      "correct": "loose",
+      "wrong": "lose",
+      "rule": "Loose: not tight. Lose: to mislay."
+    },
+    {
+      "id": "use-032",
+      "sentence": "He paid her a ___ on the report.",
+      "correct": "compliment",
+      "wrong": "complement",
+      "rule": "Compliment: praise. Complement: something that completes."
+    },
+    {
+      "id": "use-033",
+      "sentence": "The red trim will ___ the grey panels nicely.",
+      "correct": "complement",
+      "wrong": "compliment",
+      "rule": "Complement: to go well with. Compliment: to praise."
+    },
+    {
+      "id": "use-034",
+      "sentence": "The readings ___ that the pump is failing.",
+      "correct": "imply",
+      "wrong": "infer",
+      "rule": "Evidence implies; a person infers."
+    },
+    {
+      "id": "use-035",
+      "sentence": "From the readings we can ___ that the pump is failing.",
+      "correct": "infer",
+      "wrong": "imply",
+      "rule": "A person infers; evidence implies."
+    },
+    {
+      "id": "use-036",
+      "sentence": "If I ___ you, I would test it first.",
+      "correct": "were",
+      "wrong": "was",
+      "rule": "For something unreal or imagined, use were."
+    },
+    {
+      "id": "use-037",
+      "sentence": "Neither the pump nor the valves ___ working.",
+      "correct": "are",
+      "wrong": "is",
+      "rule": "With neither ... nor, the verb agrees with the nearer subject."
+    },
+    {
+      "id": "use-038",
+      "sentence": "Each of the sensors ___ its own address.",
+      "correct": "has",
+      "wrong": "have",
+      "rule": "Each is singular, so the verb is has."
+    },
+    {
+      "id": "use-039",
+      "sentence": "She ___ the bell an hour ago.",
+      "correct": "rang",
+      "wrong": "rung",
+      "rule": "Rang is the simple past; rung follows has or had."
+    },
+    {
+      "id": "use-040",
+      "sentence": "He has ___ to every site in the region.",
+      "correct": "gone",
+      "wrong": "went",
+      "rule": "After has, use gone; went stands alone."
+    },
+    {
+      "id": "use-041",
+      "sentence": "The paint is ___ dry.",
+      "correct": "already",
+      "wrong": "all ready",
+      "rule": "Already: by this time. All ready: fully prepared."
+    },
+    {
+      "id": "use-042",
+      "sentence": "We are ___ to start.",
+      "correct": "all ready",
+      "wrong": "already",
+      "rule": "All ready: fully prepared. Already: by this time."
+    }
+  ]
+}

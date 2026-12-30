@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Circuit</title>
+<meta name="claude:search" content="Daily Circuit is a personal brain-training app with a three-event session each day. You type spellings from dictation, pick words that fit a sentence, choose correct usage, cut redundant words, solve mental sums against a clock and recall digit strings. It tracks a day streak, a level per skill and a notebook of words to review, in a scoreboard style with large condensed numerals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* layout: one phone-width column. A scoreboard of condensed numerals on top, then the day's three events as numbered lanes */
+  --paper: #ECEEF5;
+  --card: #FFFFFF;
+  --ink: #12162B;
+  --soft: #5A6078;
+  --line: #D3D7E5;
+  --accent: #2B3FE6;
+  --on-accent: #FFFFFF;
+  --good: #146B3A;
+  --good-bg: #D9F2E2;
+  --bad: #A8231C;
+  --bad-bg: #FBE0DD;
+  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0B0E1C; --card: #151930; --ink: #ECEEFA; --soft: #9CA3C2; --line: #2A3052;
+    --accent: #8795FF; --on-accent: #0B0E1C; --good: #6BD998; --good-bg: #12331F; --bad: #FF958B; --bad-bg: #3B1715;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0B0E1C; --card: #151930; --ink: #ECEEFA; --soft: #9CA3C2; --line: #2A3052;
+  --accent: #8795FF; --on-accent: #0B0E1C; --good: #6BD998; --good-bg: #12331F; --bad: #FF958B; --bad-bg: #3B1715;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.45 var(--body); -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+#app { height: 100%; max-width: 540px; margin: 0 auto; display: grid; grid-template-rows: auto 1fr auto; }
+#bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 18px 8px; }
+#bar .name { font: 800 26px/1 var(--display); letter-spacing: 0.02em; text-transform: uppercase; }
+#bar .name b { color: var(--accent); font-weight: 800; }
+#sync { font-size: 12px; color: var(--soft); }
+#view { overflow-y: auto; padding: 6px 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+#tabs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: var(--card); }
+#tabs button { border: 0; background: none; padding: 12px 4px 14px; font: 600 13px/1 var(--body); color: var(--soft); border-top: 3px solid transparent; margin-top: -1px; }
+#tabs button[aria-current="page"] { color: var(--ink); border-top-color: var(--accent); }
+
+.num { font-family: var(--display); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 0.9; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+h2 { font: 800 22px/1.1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* scoreboard */
+.board { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: end; padding: 4px 0 2px; }
+.board .big { font-size: 112px; grid-row: span 2; color: var(--accent); }
+.board .big.zero { color: var(--line); }
+.board .say { font: 800 30px/1 var(--display); text-transform: uppercase; letter-spacing: 0.02em; align-self: end; }
+.board .sub { color: var(--soft); font-size: 14px; align-self: start; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.week div { text-align: center; font-size: 12px; color: var(--soft); display: grid; gap: 5px; justify-items: center; }
+.week i { display: block; width: 100%; height: 8px; border-radius: 4px; background: var(--line); }
+.week i.part { background: linear-gradient(90deg, var(--accent) 50%, var(--line) 50%); }
+.week i.full { background: var(--accent); }
+.week .now { color: var(--ink); font-weight: 600; }
+
+/* lanes */
+.lanes { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+.lane { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.lane .n { font-size: 52px; color: var(--ink); }
+.lane.done .n { color: var(--line); }
+.lane .what { min-width: 0; }
+.lane .what strong { display: block; font: 800 22px/1.05 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
+.lane .what span { font-size: 14px; color: var(--soft); }
+.lane .score { font-size: 26px; text-align: right; }
+.lane .score small { display: block; font: 600 11px/1.3 var(--body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--good); }
+
+.btn { border: 1.5px solid var(--ink); background: transparent; border-radius: 10px; padding: 10px 16px; font-weight: 600; min-height: 44px; }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.wide { width: 100%; min-height: 52px; font-size: 17px; }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.note { color: var(--soft); font-size: 14px; }
+
+/* skills */
+.skill { background: var(--card); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; }
+.skill .lv { font-size: 44px; text-align: right; }
+.skill .lv small { display: block; font: 600 11px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.meter { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; grid-column: 1 / -1; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.skill svg { width: 100%; height: 34px; grid-column: 1 / -1; display: block; }
+.skill .games { grid-column: 1 / -1; }
+
+/* notebook */
+.list { display: grid; border-top: 2px solid var(--ink); }
+.list > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.list .w { font-weight: 600; overflow-wrap: anywhere; }
+.list .d { color: var(--soft); font-size: 14px; white-space: nowrap; }
+
+/* play */
+.playhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.playhead .t { font: 800 26px/1 var(--display); text-transform: uppercase; letter-spacing: 0.03em; }
+.playhead .p { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.q { background: var(--card); border-radius: 16px; padding: 20px 18px; display: grid; gap: 16px; }
+.q .ask { font-size: 20px; line-height: 1.4; text-wrap: pretty; }
+.q .ask u { text-decoration: none; border-bottom: 3px solid var(--accent); padding: 0 18px; }
+.q .ask mark { background: var(--good-bg); color: var(--good); font-weight: 600; padding: 0 4px; border-radius: 4px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opts .btn { min-height: 52px; overflow-wrap: anywhere; }
+.opts .btn.hit { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+.opts .btn.miss { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+#spell-input { width: 100%; padding: 14px; font-size: 22px; font-weight: 600; letter-spacing: 0.04em; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); }
+.fb { border-radius: 14px; padding: 0; display: grid; gap: 4px; }
+.fb.good, .fb.bad { padding: 14px 16px; }
+.fb.good { background: var(--good-bg); color: var(--good); }
+.fb.bad { background: var(--bad-bg); color: var(--bad); }
+.fb strong { font: 800 24px/1 var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
+.fb .spelt { font: 600 22px/1.3 var(--body); letter-spacing: 0.06em; overflow-wrap: anywhere; }
+.words { display: flex; flex-wrap: wrap; gap: 8px 6px; font-size: 20px; align-items: center; }
+.words button { border: 0; background: none; padding: 6px 4px; border-radius: 6px; border-bottom: 2px dotted var(--line); min-height: 40px; }
+.words button[aria-pressed="true"] { text-decoration: line-through; color: var(--bad); background: var(--bad-bg); border-bottom-color: transparent; }
+.sum { font-size: 64px; text-align: center; padding: 6px 0; }
+.typed { font-family: var(--display); font-weight: 800; font-size: 44px; text-align: center; min-height: 52px; letter-spacing: 0.08em; border-bottom: 3px solid var(--ink); font-variant-numeric: tabular-nums; }
+.typed.ok { color: var(--good); border-color: var(--good); }
+.typed.no { color: var(--bad); border-color: var(--bad); }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pad button { border: 1.5px solid var(--line); background: var(--card); border-radius: 12px; min-height: 56px; font: 800 28px/1 var(--display); }
+.pad button.alt { font: 600 14px/1 var(--body); color: var(--soft); }
+.clock { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.clock i { display: block; height: 100%; background: var(--accent); width: 100%; }
+
+/* result */
+.result { text-align: left; display: grid; gap: 6px; }
+.result .big { font-size: 120px; color: var(--accent); }
+.result .big span { font-size: 40px; color: var(--ink); margin-left: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fb.good, .fb.bad { animation: rise 0.18s ease-out; }
+  @keyframes rise { from { transform: translateY(6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+}
+@media (max-width: 360px) { .board .big { font-size: 88px; } .opts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="bar"><div class="name">Daily <b>Circuit</b></div><div id="sync">Saved on this device</div></header>
+  <main id="view"></main>
+  <nav id="tabs" aria-label="Sections">
+    <button type="button" id="tab-today" data-tab="today">Today</button>
+    <button type="button" id="tab-skills" data-tab="skills">Skills</button>
+    <button type="button" id="tab-book" data-tab="book">Notebook</button>
+  </nav>
+</div>
+<script>
+"use strict";
+// ---------- content: every item here is original to this app ----------
+// spelling: [word, level 1-3, meaning]
+const SPELL = [
+  ["separate", 1, "to set or keep apart"], ["definitely", 1, "without any doubt"], ["necessary", 1, "needed; essential"], ["receive", 1, "to be given something"],
+  ["believe", 1, "to accept as true"], ["calendar", 1, "a chart of days and months"], ["embarrass", 1, "to make someone feel awkward or ashamed"], ["occurred", 1, "happened"],
+  ["beginning", 1, "the start of something"], ["government", 1, "the body that runs a country"], ["tomorrow", 1, "the day after today"], ["argument", 1, "a reasoned case, or a quarrel"],
+  ["weird", 1, "strange, uncanny"], ["business", 1, "trade, or a company"], ["address", 1, "where someone lives; to speak to"], ["surprise", 1, "something unexpected"],
+  ["library", 1, "a place that lends books"], ["grateful", 1, "thankful"], ["successful", 1, "having achieved the aim"], ["temperature", 1, "how hot or cold something is"],
+  ["accommodate", 2, "to provide room for"], ["achieve", 2, "to reach a goal"], ["conscience", 2, "the inner sense of right and wrong"], ["conscious", 2, "awake and aware"],
+  ["maintenance", 2, "the work of keeping something in good order"], ["occasion", 2, "a particular event or time"], ["privilege", 2, "a special right or advantage"], ["recommend", 2, "to suggest as good"],
+  ["rhythm", 2, "a regular repeated pattern of beats"], ["possession", 2, "something owned"], ["independent", 2, "not relying on others"], ["existence", 2, "the state of being"],
+  ["guarantee", 2, "a firm promise that something will happen"], ["harass", 2, "to pester repeatedly"], ["noticeable", 2, "easy to see"], ["perseverance", 2, "steady effort despite difficulty"],
+  ["millennium", 2, "a period of a thousand years"], ["questionnaire", 2, "a set of written questions"], ["threshold", 2, "the point at which something begins"], ["exaggerate", 2, "to make something seem larger than it is"],
+  ["parallel", 2, "side by side and never meeting"], ["committee", 2, "a group appointed to decide or act"], ["relevant", 2, "closely connected to the matter"], ["vacuum", 2, "a space with no matter in it"],
+  ["acquire", 2, "to come to have"], ["apparent", 2, "clearly seen or understood"],
+  ["liaison", 3, "a link or go-between"], ["supersede", 3, "to take the place of"], ["idiosyncrasy", 3, "a personal quirk"], ["acquiesce", 3, "to agree without protest"],
+  ["conscientious", 3, "careful to do things properly"], ["bureaucracy", 3, "administration by many officials and rules"], ["mischievous", 3, "playfully troublesome"], ["onomatopoeia", 3, "a word that sounds like what it names"],
+  ["pharaoh", 3, "a ruler of ancient Egypt"], ["sacrilegious", 3, "showing disrespect to something sacred"], ["minuscule", 3, "extremely small"], ["inoculate", 3, "to vaccinate"],
+  ["desiccate", 3, "to dry out completely"], ["fluorescent", 3, "glowing under light; very bright"], ["hierarchy", 3, "a system of ranks"], ["camaraderie", 3, "friendship within a group"],
+  ["entrepreneur", 3, "a person who starts businesses"], ["surveillance", 3, "close watching"], ["silhouette", 3, "a dark outline against a lighter background"], ["reconnaissance", 3, "a survey to gather information"],
+  ["ubiquitous", 3, "found everywhere"], ["paraphernalia", 3, "assorted equipment"], ["colonel", 3, "a senior army officer"], ["rendezvous", 3, "an arranged meeting"],
+  ["connoisseur", 3, "an expert judge of taste"], ["occurrence", 3, "something that happens"], ["precede", 3, "to come before"]];
+// vocabulary: [sentence with ___, answer, three wrong words, level]
+const GAP = [
+  ["The instructions were so ___ that nobody could misunderstand them.", "explicit", ["implicit", "erratic", "lavish"], 1],
+  ["After the long drought, water became ___ in the village.", "scarce", ["ample", "sturdy", "vivid"], 1],
+  ["She gave a ___ account of the accident, leaving out nothing.", "thorough", ["hasty", "hollow", "timid"], 1],
+  ["His apology sounded ___, as if he meant every word.", "sincere", ["reluctant", "casual", "hostile"], 1],
+  ["The two reports ___ each other, so one of them must be wrong.", "contradict", ["confirm", "resemble", "complete"], 1],
+  ["The bridge was closed as a ___ while engineers checked the cables.", "precaution", ["penalty", "privilege", "pastime"], 1],
+  ["It is ___ to wear a helmet on site; there are no exceptions.", "mandatory", ["optional", "customary", "pointless"], 1],
+  ["The noise was ___; it went on at the same level all night.", "constant", ["sudden", "faint", "rare"], 1],
+  ["He was ___ to speak, afraid of saying the wrong thing.", "reluctant", ["eager", "entitled", "likely"], 1],
+  ["The medicine will ___ the pain but not cure the illness.", "relieve", ["provoke", "detect", "prolong"], 1],
+  ["Her ___ reply, a single 'No', ended the discussion.", "curt", ["lengthy", "warm", "vague"], 1],
+  ["The road was ___ after the flood, so we took the long way round.", "impassable", ["immaculate", "impartial", "imminent"], 1],
+  ["The witness could ___ his claim that he was at home all evening.", "corroborate", ["contradict", "fabricate", "overlook"], 2],
+  ["Her explanation was so ___ that even beginners followed it.", "lucid", ["opaque", "verbose", "terse"], 2],
+  ["The committee reached a ___: a plan that both sides could accept.", "compromise", ["stalemate", "verdict", "premise"], 2],
+  ["Years of neglect had left the building in a ___ state.", "dilapidated", ["pristine", "lavish", "sturdy"], 2],
+  ["He has an ___ for numbers and spots errors at a glance.", "aptitude", ["aversion", "appetite", "allowance"], 2],
+  ["The manager's ___ praise made the team suspicious; it was far too much.", "effusive", ["grudging", "measured", "faint"], 2],
+  ["The symptoms are ___; they come and go without warning.", "intermittent", ["chronic", "constant", "terminal"], 2],
+  ["The results were ___: the test neither proved nor disproved the theory.", "inconclusive", ["decisive", "flawless", "alarming"], 2],
+  ["She is ___ about deadlines and checks every detail twice.", "meticulous", ["casual", "cynical", "naive"], 2],
+  ["By dawn the storm had begun to ___, and the wind dropped.", "abate", ["escalate", "loom", "rage"], 2],
+  ["His remarks were ___ to the topic, so the chair asked him to stop.", "irrelevant", ["central", "vital", "faithful"], 2],
+  ["The treaty was meant to ___ tension between the two countries.", "mitigate", ["aggravate", "conceal", "imitate"], 2],
+  ["Critics called the plot ___: every twist could be seen coming.", "hackneyed", ["inscrutable", "audacious", "labyrinthine"], 3],
+  ["He gave an ___ answer that committed him to nothing.", "equivocal", ["emphatic", "explicit", "earnest"], 3],
+  ["The author's style is ___; not a word is wasted.", "laconic", ["florid", "prolix", "bombastic"], 3],
+  ["Her ___ for detail bordered on obsession.", "penchant", ["disdain", "amnesty", "remorse"], 3],
+  ["The ___ of the argument is that costs will fall.", "crux", ["caveat", "pretext", "tangent"], 3],
+  ["He tried to ___ himself with the new boss by praising every decision.", "ingratiate", ["distance", "exonerate", "reconcile"], 3],
+  ["The policy had the ___ effect of raising the very costs it aimed to cut.", "perverse", ["salutary", "negligible", "cosmetic"], 3],
+  ["Their friendship was ___ by years of shared hardship.", "cemented", ["eroded", "eclipsed", "feigned"], 3],
+  ["A ___ reader, she finished three novels a week.", "voracious", ["reluctant", "cursory", "fastidious"], 3],
+  ["The minister's statement was a ___ attempt to shift the blame.", "blatant", ["subtle", "valiant", "belated"], 3],
+  ["Contrary to expectations, the findings ___ the long-held view that the disease was hereditary.", "undermine", ["bolster", "echo", "enshrine"], 3],
+  ["He spoke with such ___ that the audience forgot he was reading from notes.", "eloquence", ["reticence", "pedantry", "diffidence"], 3]];
+// usage: [sentence with ___, correct, wrong, the rule]
+const USAGE = [
+  ["The new schedule will ___ everyone on the night shift.", "affect", "effect", "Affect is the verb: to influence."],
+  ["The change had no visible ___ on output.", "effect", "affect", "Effect is the noun: a result."],
+  ["There are ___ faults on line two than on line one.", "fewer", "less", "Fewer for things you can count."],
+  ["We used ___ energy this month.", "less", "fewer", "Less for an amount you cannot count."],
+  ["___ going to need a bigger pump.", "You're", "Your", "You're is short for you are."],
+  ["Put the meter back in ___ case.", "its", "it's", "Its shows belonging; it's means it is."],
+  ["___ been running hot all week.", "It's", "Its", "It's is short for it is or it has."],
+  ["The team left ___ tools in the van.", "their", "there", "Their shows belonging; there is a place."],
+  ["She is taller ___ her brother.", "than", "then", "Than compares; then is about time."],
+  ["Finish the test, ___ file the report.", "then", "than", "Then is about time; than compares."],
+  ["Between you and ___, the plan will not work.", "me", "I", "After a preposition such as between, use me."],
+  ["Sam and ___ wrote the procedure.", "I", "me", "As the subject of the verb, use I."],
+  ["To ___ should I send the invoice?", "whom", "who", "After a preposition such as to, use whom."],
+  ["___ left the valve open?", "Who", "Whom", "As the subject of the verb, use who."],
+  ["I could ___ eaten the whole thing.", "have", "of", "Could have, never could of."],
+  ["Please ___ that the valve is closed.", "ensure", "insure", "Ensure: make certain. Insure: cover against loss."],
+  ["Please ___ the manual on the bench.", "lay", "lie", "Lay takes an object: you lay something down."],
+  ["I need to ___ down for ten minutes.", "lie", "lay", "Lie takes no object: you lie down."],
+  ["She did ___ on the exam.", "well", "good", "Well is the adverb; good is the adjective."],
+  ["A large ___ of people attended.", "number", "amount", "Number for things you can count."],
+  ["He ___ the offer without a second thought.", "accepted", "excepted", "Accept: to take. Except: to leave out."],
+  ["Everyone came ___ the manager.", "except", "accept", "Except: leaving out. Accept: to take."],
+  ["That was a clear ___ of the rules.", "breach", "breech", "Breach: a break. Breech: the rear part."],
+  ["Take my ___: check the wiring first.", "advice", "advise", "Advice is the noun; advise is the verb."],
+  ["I would ___ you to check the wiring first.", "advise", "advice", "Advise is the verb; advice is the noun."],
+  ["The car is ___; it has not moved all week.", "stationary", "stationery", "Stationary: not moving. Stationery: paper and pens."],
+  ["He bought pens and paper from the ___ shop.", "stationery", "stationary", "Stationery: paper and pens. Stationary: not moving."],
+  ["She was the ___ of the school for ten years.", "principal", "principle", "Principal: the head, or main. Principle: a rule."],
+  ["It is a matter of ___ that we never cut corners on safety.", "principle", "principal", "Principle: a rule or belief. Principal: the head, or main."],
+  ["Don't ___ your keys.", "lose", "loose", "Lose: to mislay. Loose: not tight."],
+  ["The bolt has worked ___.", "loose", "lose", "Loose: not tight. Lose: to mislay."],
+  ["He paid her a ___ on the report.", "compliment", "complement", "Compliment: praise. Complement: something that completes."],
+  ["The red trim will ___ the grey panels nicely.", "complement", "compliment", "Complement: to go well with. Compliment: to praise."],
+  ["The readings ___ that the pump is failing.", "imply", "infer", "Evidence implies; a person infers."],
+  ["From the readings we can ___ that the pump is failing.", "infer", "imply", "A person infers; evidence implies."],
+  ["If I ___ you, I would test it first.", "were", "was", "For something unreal or imagined, use were."],
+  ["Neither the pump nor the valves ___ working.", "are", "is", "With neither ... nor, the verb agrees with the nearer subject."],
+  ["Each of the sensors ___ its own address.", "has", "have", "Each is singular, so the verb is has."],
+  ["She ___ the bell an hour ago.", "rang", "rung", "Rang is the simple past; rung follows has or had."],
+  ["He has ___ to every site in the region.", "gone", "went", "After has, use gone; went stands alone."],
+  ["The paint is ___ dry.", "already", "all ready", "Already: by this time. All ready: fully prepared."],
+  ["We are ___ to start.", "all ready", "already", "All ready: fully prepared. Already: by this time."]];
+// concise writing: the words in braces add nothing
+const TRIM = [
+  "We made {advance} plans for the visit.", "Please repeat that {again}.", "The tank was {completely} empty.", "It was an {unexpected} surprise for the whole team.",
+  "She returned {back} to the office after lunch.", "The {end} result was a faster line.", "We will merge the two files {together}.", "In my {personal} opinion, the design is sound.",
+  "The {past} history of the plant is well documented.", "They {both} agreed with each other.", "The parts are {exactly} identical.", "Each {and} {every} worker signed the form.",
+  "We need to plan {ahead} for next year.", "It is {absolutely} essential to isolate the supply first.", "She has {future} plans to study abroad.", "The car is blue {in} {colour}.",
+  "The box was small {in} {size} and easy to carry.", "They entered {into} the room quietly.", "The level rose {up} overnight.", "I {personally} think the plan is sound.",
+  "The {free} gift came with every order.", "We {still} continue to see the same fault.", "The {basic} fundamentals have not changed.", "He was a {new} recruit to the team.",
+  "It was a {true} fact that nobody could deny.", "The plan was {first} conceived in 2019.", "Visibility was reduced {down} to ten metres.", "We collaborated {together} on the report."];
+
+const GAMES = {
+  spell: { name: "Dictation", skill: "Spelling", blurb: "Hear the word, type it" },
+  gap: { name: "Gap", skill: "Vocabulary", blurb: "Pick the word that fits" },
+  usage: { name: "Either Or", skill: "Writing", blurb: "Choose the correct form" },
+  trim: { name: "Trim", skill: "Writing", blurb: "Cut the words that add nothing" },
+  sums: { name: "Sixty", skill: "Maths", blurb: "Mental sums, sixty seconds" },
+  span: { name: "Span", skill: "Memory", blurb: "Hold a growing string of digits" } };
+const SKILLS = [["Spelling", ["spell"]], ["Vocabulary", ["gap"]], ["Writing", ["usage", "trim"]], ["Maths", ["sums"]], ["Memory", ["span"]]];
+const PAIRS = [["sums", "usage"], ["gap", "span"], ["trim", "sums"], ["usage", "gap"], ["span", "trim"]];
+
+// ---------- helpers ----------
+const h = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+};
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = R(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const dayNo = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+const planOf = d => ["spell", ...PAIRS[((d % 5) + 5) % 5]];
+const view = document.getElementById("view"), tabs = document.getElementById("tabs"), sync = document.getElementById("sync");
+
+// ---------- state: one object, kept on this device and, where the account allows, with the person's account ----------
+const fresh = () => ({ v: 1, updated: 0, lvl: { spell: 3, gap: 3, usage: 3, trim: 3, sums: 3, span: 3 }, hist: {}, days: {}, rev: {}, seen: { spell: [], gap: [], usage: [], trim: [] }, again: { gap: [], usage: [], trim: [] }, notes: [], extra: { spell: [], gap: [] } });
+const adopt = o => { const f = fresh(); if (!o || o.v !== 1) return f; for (const k of Object.keys(f)) if (o[k] != null) f[k] = typeof f[k] === "object" && !Array.isArray(f[k]) ? { ...f[k], ...o[k] } : o[k]; return f; };
+let S = fresh(), tab = "today", playing = false, stop = null;
+try { S = adopt(JSON.parse(localStorage.getItem("daily-circuit") || "null")); } catch (e) {}
+let remote = null, canPush = false, pushing = false, again = false;
+const push = async () => {
+  if (!remote || !canPush) return;
+  if (pushing) { again = true; return; }
+  pushing = true;
+  try { await remote.set(JSON.parse(JSON.stringify(S))); sync.textContent = "Saved to your account"; } catch (e) { sync.textContent = "Saved on this device"; }
+  pushing = false;
+  if (again) { again = false; push(); }
+};
+const save = () => {
+  S.updated = Date.now();
+  const keep = Object.keys(S.days).map(Number).sort((a, b) => b - a).slice(0, 120); S.days = Object.fromEntries(keep.map(k => [k, S.days[k]]));
+  try { localStorage.setItem("daily-circuit", JSON.stringify(S)); } catch (e) {}
+  push();
+};
+const connect = async () => {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id();
+    if (!id) return;
+    remote = db.doc("data/users/" + id + "/progress");
+    const snap = await remote.get();
+    if (snap.metadata && snap.metadata.fromCache) return;   // an old copy proves nothing: keep to this device
+    const theirs = snap.exists ? snap.data() : null;
+    if (theirs && theirs.v === 1 && (theirs.updated || 0) > (S.updated || 0)) {
+      S = adopt(JSON.parse(JSON.stringify(theirs)));
+      try { localStorage.setItem("daily-circuit", JSON.stringify(S)); } catch (e) {}
+      if (!playing) render();
+    }
+    canPush = true; sync.textContent = "Saved to your account";
+    if (S.updated && (!theirs || (theirs.updated || 0) < S.updated)) push();   // never starter data: only what the person has done
+  } catch (e) {}
+};
+
+// ---------- speech ----------
+let voice = null;
+const say = async text => {
+  try {
+    if (voice) await voice.speak(text, { rate: 0.9, language: "en" });
+    else if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(text); u.lang = "en"; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+  } catch (e) {}
+};
+(async () => { try { voice = window.claude && window.claude.use ? await window.claude.use("tts") : null; } catch (e) { voice = null; } })();
+
+// ---------- progress ----------
+const today = () => dayNo();
+const dayDone = d => { const r = S.days[d]; return !!r && planOf(d).every(g => r[g]); };
+const streak = () => { let d = today(), n = 0; if (!dayDone(d)) d--; while (dayDone(d)) { n++; d--; } return n; };
+const skillLevel = games => games.reduce((a, g) => a + S.lvl[g], 0) / games.length;
+const finish = (game, pct, label, misses, level) => {
+  const before = S.lvl[game];
+  S.lvl[game] = Math.round(clamp(level != null ? level : before + (pct / 100 - 0.7) * 1.5, 1, 10) * 10) / 10;
+  S.hist[game] = [...(S.hist[game] || []), pct].slice(-20);
+  const d = today(), old = (S.days[d] || {})[game];
+  S.days[d] = { ...(S.days[d] || {}), [game]: !old || pct >= old.p ? { p: pct, t: label } : old };
+  save();
+  showResult(game, label, before, misses);
+};
+
+// ---------- screens ----------
+const show = (...kids) => { view.replaceChildren(...kids.flat().filter(Boolean)); view.scrollTop = 0; };
+const setPlaying = on => { playing = on; tabs.hidden = on; if (!on && stop) { stop(); stop = null; } };
+const render = () => {
+  setPlaying(false);
+  for (const b of tabs.querySelectorAll("button")) { if (b.dataset.tab === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }
+  if (tab === "skills") return showSkills();
+  if (tab === "book") return showBook();
+  showToday();
+};
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.tab; render(); } });
+
+function showToday() {
+  const d = today(), plan = planOf(d), got = S.days[d] || {}, n = streak(), next = plan.find(g => !got[g]);
+  const total = Object.keys(S.days).filter(k => dayDone(+k)).length;
+  const board = h("section", { class: "board", "aria-label": "Streak" },
+    h("div", { class: "num big" + (n ? "" : " zero") }, n),
+    h("div", { class: "say" }, n === 1 ? "day streak" : "day streak"),
+    h("div", { class: "sub" }, next ? (n ? "Finish today's three events to make it " + (dayDone(d) ? n : n + 1) + "." : "Finish today's three events to start one.") : "Today's circuit is complete. " + total + (total === 1 ? " circuit" : " circuits") + " so far."));
+  const names = ["S", "M", "T", "W", "T", "F", "S"];
+  const week = h("section", { class: "week", "aria-label": "Last seven days" }, [6, 5, 4, 3, 2, 1, 0].map(back => {
+    const k = d - back, r = S.days[k] || {}, c = planOf(k).filter(g => r[g]).length, wd = new Date(Date.now() - back * 86400000).getDay();
+    return h("div", { class: back ? "" : "now" }, h("i", { class: c === 3 ? "full" : c ? "part" : "", title: c + " of 3" }), names[wd]);
+  }));
+  const lanes = h("section", { class: "lanes", "aria-label": "Today's events" }, plan.map((g, i) => {
+    const r = got[g];
+    return h("div", { class: "lane" + (r ? " done" : "") },
+      h("div", { class: "num n" }, i + 1),
+      h("div", { class: "what" }, h("strong", {}, GAMES[g].name), h("span", {}, GAMES[g].skill + " · " + GAMES[g].blurb)),
+      r ? h("div", { class: "num score" }, r.t, h("small", {}, "Done")) : h("button", { type: "button", class: "btn small", id: "lane-" + g, onclick: () => play(g) }, "Start"));
+  }));
+  const go = next ? h("button", { type: "button", class: "btn main wide", id: "go-next", onclick: () => play(next) }, Object.keys(got).length ? "Continue with " + GAMES[next].name : "Start today's circuit")
+    : h("p", { class: "note" }, "Come back tomorrow for a new set, or practise any event under Skills.");
+  show(board, week, lanes, go);
+}
+
+function spark(values) {
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 200 34"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Recent scores");
+  const base = document.createElementNS(ns, "line"); base.setAttribute("x1", 0); base.setAttribute("x2", 200); base.setAttribute("y1", 33); base.setAttribute("y2", 33); base.setAttribute("stroke", "var(--line)"); base.setAttribute("stroke-width", 1); svg.append(base);
+  if (values.length > 1) {
+    const pts = values.map((v, i) => [i / (values.length - 1) * 196 + 2, 30 - clamp(v, 0, 100) / 100 * 26]);
+    const line = document.createElementNS(ns, "polyline"); line.setAttribute("points", pts.map(p => p.join(",")).join(" ")); line.setAttribute("fill", "none"); line.setAttribute("stroke", "var(--accent)"); line.setAttribute("stroke-width", 2.5); line.setAttribute("stroke-linejoin", "round"); line.setAttribute("vector-effect", "non-scaling-stroke"); svg.append(line);
+    const dot = document.createElementNS(ns, "circle"); const last = pts[pts.length - 1]; dot.setAttribute("cx", last[0]); dot.setAttribute("cy", last[1]); dot.setAttribute("r", 3.5); dot.setAttribute("fill", "var(--accent)"); svg.append(dot);
+  }
+  return svg;
+}
+function showSkills() {
+  show(h("h2", {}, "Skills"), h("p", { class: "note" }, "Each event sets its own difficulty from your last rounds. Levels run from 1 to 10."),
+    SKILLS.map(([name, games]) => {
+      const lv = skillLevel(games), scores = games.flatMap(g => S.hist[g] || []);
+      return h("section", { class: "skill" },
+        h("div", {}, h("h2", {}, name), h("p", { class: "note" }, scores.length ? scores.length + (scores.length === 1 ? " round played" : " rounds played") : "Not played yet")),
+        h("div", { class: "num lv" }, lv.toFixed(1), h("small", {}, "Level")),
+        h("div", { class: "meter" }, h("i", { style: "width:" + lv * 10 + "%" })),
+        scores.length > 1 ? spark(games.length > 1 ? scores.slice(-20) : scores) : null,
+        h("div", { class: "row games" }, games.map(g => h("button", { type: "button", class: "btn small", id: "practise-" + g, onclick: () => play(g) }, "Practise " + GAMES[g].name))));
+    }));
+}
+function showBook() {
+  const d = today(), words = Object.keys(S.rev).sort((a, b) => S.rev[a].due - S.rev[b].due);
+  const due = w => { const n = S.rev[w].due - d; return n <= 0 ? "due now" : n === 1 ? "tomorrow" : "in " + n + " days"; };
+  const out = h("p", { class: "note", id: "more-out", role: "status" });
+  const more = h("button", { type: "button", class: "btn", id: "more-btn", hidden: true, onclick: () => addFromClaude(more, out) }, "Add new words from Claude");
+  if (asker) more.hidden = false;
+  show(h("h2", {}, "Notebook"),
+    h("p", { class: "note" }, "Words you misspell come back in Dictation after 1, 3, 7 and 16 days, until you get them right each time."),
+    words.length ? h("div", { class: "list" }, words.map(w => h("div", {}, h("span", { class: "w" }, w), h("span", { class: "d" }, due(w))))) : h("p", {}, "No words to review. A word lands here when you misspell it."),
+    h("h2", {}, "Rules you missed"),
+    S.notes.length ? h("div", { class: "list" }, S.notes.map(n => h("div", {}, h("span", {}, n)))) : h("p", {}, "None yet. A usage rule lands here when you pick the wrong form."),
+    h("h2", {}, "More material"),
+    h("p", { class: "note" }, "Built in: " + SPELL.length + " spellings and " + GAP.length + " vocabulary sentences. Added by Claude: " + S.extra.spell.length + " and " + S.extra.gap.length + "."),
+    more, out);
+}
+
+function showResult(game, label, before, misses) {
+  setPlaying(false); tabs.hidden = true; playing = true;
+  const now = S.lvl[game], d = today(), next = planOf(d).find(g => !(S.days[d] || {})[g]), m = /^(\d+)(.*)$/.exec(label) || [0, label, ""];
+  show(h("div", { class: "playhead" }, h("div", { class: "t" }, GAMES[game].name), h("div", { class: "p" }, GAMES[game].skill)),
+    h("section", { class: "result" }, h("div", { class: "num big" }, m[1], h("span", {}, m[2].trim())),
+      h("p", {}, "Level " + before.toFixed(1) + (now > before ? " up to " : now < before ? " down to " : ", holding at ") + now.toFixed(1) + ".")),
+    misses.length ? h("div", { class: "list" }, misses.map(x => h("div", {}, h("span", {}, x)))) : null,
+    next ? h("button", { type: "button", class: "btn main wide", id: "result-next", onclick: () => play(next) }, "Next event: " + GAMES[next].name) : null,
+    h("button", { type: "button", class: "btn wide", id: "result-home", onclick: () => { tab = "today"; render(); } }, next ? "Back to today" : "Done for today"));
+}
+
+// ---------- the events ----------
+const shell = (game, progress, ...kids) => [h("div", { class: "playhead" }, h("div", { class: "t" }, GAMES[game].name), h("div", { class: "row" }, h("div", { class: "p", id: "progress" }, progress), h("button", { type: "button", class: "btn small", id: "quit", onclick: render }, "Quit"))), ...kids];
+const pickItems = (game, bank, n, firstIds) => {
+  const lv = S.lvl[game], band = lv < 4 ? 1 : lv < 7.5 ? 2 : 3, seen = new Set(S.seen[game] || []), byId = new Map(bank.map(x => [x.id, x]));
+  const first = shuffle(firstIds || []).map(id => byId.get(id)).filter(Boolean).slice(0, 3);
+  const rest = shuffle(bank.filter(x => !first.includes(x))).sort((a, b) => ((seen.has(a.id) ? 10 : 0) + Math.abs(a.l - band)) - ((seen.has(b.id) ? 10 : 0) + Math.abs(b.l - band)));
+  if (bank.filter(x => !seen.has(x.id)).length < n) S.seen[game] = [];
+  return shuffle([...first, ...rest.slice(0, n - first.length)]);
+};
+// a round of items: draw(item, body, settle) builds one question and calls settle(ok, lines, miss) once
+function round(game, items, draw) {
+  let i = 0, right = 0; const misses = [];
+  const step = () => {
+    if (i >= items.length) return finish(game, Math.round(right / items.length * 100), Math.round(right / items.length * 100) + "%", misses);
+    const it = items[i], body = h("section", { class: "q" }), fb = h("div", { class: "fb", role: "status" });
+    const next = h("button", { type: "button", class: "btn main wide", id: "next", hidden: true, onclick: () => { i++; step(); } }, i === items.length - 1 ? "See result" : "Next");
+    let settled = false;
+    const settle = (ok, lines, miss) => {
+      if (settled) return; settled = true;
+      if (ok) right++; else if (miss) misses.push(miss);
+      S.seen[game] = [...new Set([...(S.seen[game] || []), it.id])];
+      if (game !== "spell") S.again[game] = ok ? (S.again[game] || []).filter(x => x !== it.id) : [...new Set([...(S.again[game] || []), it.id])].slice(-12);
+      fb.className = "fb " + (ok ? "good" : "bad");
+      fb.replaceChildren(h("strong", {}, ok ? "Right" : "Not quite"), ...lines);
+      next.hidden = false; next.focus();
+    };
+    show(shell(game, (i + 1) + " / " + items.length, body, fb, next));
+    draw(it, body, settle);
+  };
+  step();
+}
+
+function playSpell() {
+  const d = today(), due = Object.keys(S.rev).filter(w => S.rev[w].due <= d);
+  const bank = [...SPELL, ...S.extra.spell].map(x => ({ id: x[0], w: x[0], l: x[1], d: x[2] }));
+  round("spell", pickItems("spell", bank, 6, due), (it, body, settle) => {
+    const input = h("input", { id: "spell-input", type: "text", autocomplete: "off", autocapitalize: "none", autocorrect: "off", spellcheck: "false", inputmode: "text", enterkeyhint: "done", "aria-label": "Type the word" });
+    const hint = h("p", { class: "note", id: "spell-hint" }, it.w.length + " letters");
+    const check = () => {
+      const typed = input.value.trim().toLowerCase(); if (!typed) return;
+      const ok = typed === it.w, r = S.rev[it.w];
+      input.disabled = true; hear.disabled = true; first.disabled = true; go.disabled = true;
+      if (ok && r) { if (r.box >= 4) delete S.rev[it.w]; else S.rev[it.w] = { box: r.box + 1, due: d + [1, 3, 7, 16][r.box] }; }
+      if (!ok) S.rev[it.w] = { box: 1, due: d + 1 };
+      settle(ok, ok ? [h("p", { class: "spelt" }, it.w)] : [h("p", {}, "You typed"), h("p", { class: "spelt" }, typed), h("p", {}, "It is spelled"), h("p", { class: "spelt" }, it.w)], it.w + " (you typed " + typed + ")");
+    };
+    const hear = h("button", { type: "button", class: "btn", id: "spell-hear", onclick: () => { say(it.w); input.focus(); } }, "Hear the word");
+    const first = h("button", { type: "button", class: "btn", id: "spell-first", onclick: () => { hint.textContent = it.w.length + " letters, starts with " + it.w[0]; input.focus(); } }, "Show first letter");
+    const go = h("button", { type: "button", class: "btn main", id: "spell-check", onclick: check }, "Check");
+    input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); check(); } });
+    body.append(h("p", { class: "label" }, "It means"), h("p", { class: "ask" }, it.d), hint, input, h("div", { class: "row" }, go, hear, first));
+    say(it.w); input.focus();
+  });
+}
+function playGap() {
+  const bank = [...GAP, ...S.extra.gap].map(x => ({ id: x[1], s: x[0], a: x[1], x: x[2], l: x[3] }));
+  round("gap", pickItems("gap", bank, 8, S.again.gap), (it, body, settle) => {
+    const [pre, post] = it.s.split("___"), ask = h("p", { class: "ask" }, pre, h("u", {}, " "), post);
+    const opts = h("div", { class: "opts" }, shuffle([it.a, ...it.x]).map((o, k) => h("button", { type: "button", class: "btn", id: "gap-" + k, onclick: e => {
+      for (const b of opts.children) { b.disabled = true; if (b.textContent === it.a) b.classList.add("hit"); }
+      if (o !== it.a) e.currentTarget.classList.add("miss");
+      ask.replaceChildren(pre, h("mark", {}, it.a), post);
+      settle(o === it.a, o === it.a ? [] : [h("p", {}, "The word is " + it.a + ".")], it.s.replace("___", it.a) + " (you chose " + o + ")");
+    } }, o)));
+    body.append(ask, opts);
+  });
+}
+function playUsage() {
+  const bank = USAGE.map((x, k) => ({ id: "u" + k, s: x[0], a: x[1], b: x[2], why: x[3], l: 2 }));
+  round("usage", pickItems("usage", bank, 10, S.again.usage), (it, body, settle) => {
+    const [pre, post] = it.s.split("___"), ask = h("p", { class: "ask" }, pre, h("u", {}, " "), post);
+    const opts = h("div", { class: "opts" }, shuffle([it.a, it.b]).map((o, k) => h("button", { type: "button", class: "btn", id: "usage-" + k, onclick: e => {
+      for (const b of opts.children) { b.disabled = true; if (b.textContent === it.a) b.classList.add("hit"); }
+      if (o !== it.a) { e.currentTarget.classList.add("miss"); S.notes = [it.why, ...S.notes.filter(n => n !== it.why)].slice(0, 12); }
+      ask.replaceChildren(pre, h("mark", {}, it.a), post);
+      settle(o === it.a, [h("p", {}, it.why)], it.s.replace("___", it.a) + " " + it.why);
+    } }, o)));
+    body.append(ask, opts);
+  });
+}
+function playTrim() {
+  const bank = TRIM.map((s, k) => ({ id: "t" + k, s, l: 2 }));
+  round("trim", pickItems("trim", bank, 6, S.again.trim), (it, body, settle) => {
+    const tokens = it.s.split(" ").map(raw => { const m = /^\{(.+?)\}(.*)$/.exec(raw); return m ? { w: m[1], tail: m[2], cut: true } : { w: raw.replace(/[.,;:]+$/, ""), tail: (/[.,;:]+$/.exec(raw) || [""])[0], cut: false }; });
+    const clean = tokens.filter(t => !t.cut).map(t => t.w + t.tail).join(" ").replace(/ ([.,;:])/g, "$1").replace(/([a-z])$/, "$1.");
+    const line = h("div", { class: "words" }, tokens.map((t, k) => [h("button", { type: "button", id: "word-" + k, "aria-pressed": "false", onclick: e => { const b = e.currentTarget; b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); } }, t.w), t.tail || null]));
+    const check = h("button", { type: "button", class: "btn main", id: "trim-check", onclick: () => {
+      const picked = [...line.querySelectorAll("button")].map(b => b.getAttribute("aria-pressed") === "true");
+      const ok = tokens.every((t, k) => picked[k] === t.cut);
+      for (const b of line.querySelectorAll("button")) b.disabled = true; check.disabled = true;
+      settle(ok, [h("p", {}, clean)], clean + " (cut: " + tokens.filter(t => t.cut).map(t => t.w).join(", ") + ")");
+    } }, "Check");
+    body.append(h("p", { class: "label" }, "Strike out every word that adds nothing"), line, h("div", { class: "row" }, check));
+  });
+}
+
+const pad = onKey => h("div", { class: "pad" }, ["1", "2", "3", "4", "5", "6", "7", "8", "9", "skip", "0", "back"].map(k => h("button", { type: "button", id: "key-" + k, class: k.length > 1 ? "alt" : "", onclick: () => onKey(k) }, k === "skip" ? "Skip" : k === "back" ? "Delete" : k)));
+const keys = onKey => { const f = e => { if (/^\d$/.test(e.key)) onKey(e.key); else if (e.key === "Backspace") onKey("back"); }; document.addEventListener("keydown", f); return () => document.removeEventListener("keydown", f); };
+const sum = lv => {
+  const k = lv < 3 ? 0 : lv < 5 ? 1 : lv < 7 ? 2 : lv < 9 ? 3 : 4, t = R(0, 3);
+  if (k === 0) { if (t < 2) { const a = R(2, 12), b = R(2, 12); return [a + " + " + b, a + b]; } const a = R(6, 20), b = R(1, a - 1); return [a + " − " + b, a - b]; }
+  if (k === 1) { if (t === 0) { const a = R(12, 60), b = R(11, 39); return [a + " + " + b, a + b]; } if (t === 1) { const a = R(30, 99), b = R(11, a - 5); return [a + " − " + b, a - b]; } const a = R(3, 9), b = R(3, 9); return [a + " × " + b, a * b]; }
+  if (k === 2) { if (t === 0) { const a = R(12, 39), b = R(3, 9); return [a + " × " + b, a * b]; } if (t === 1) { const b = R(3, 9), q = R(6, 19); return [b * q + " ÷ " + b, q]; } if (t === 2) { const a = R(120, 480), b = R(25, 99); return [a + " + " + b, a + b]; } const a = R(100, 300), b = R(25, 99); return [a + " − " + b, a - b]; }
+  if (k === 3) { if (t === 0) { const p = [10, 20, 25, 50, 5][R(0, 4)], n = R(2, 24) * 20; return [p + "% of " + n, n * p / 100]; } if (t === 1) { const a = R(11, 19), b = R(11, 19); return [a + " × " + b, a * b]; } if (t === 2) { const b = R(6, 12), q = R(12, 36); return [b * q + " ÷ " + b, q]; } const a = R(250, 900), b = R(120, a - 20); return [a + " − " + b, a - b]; }
+  if (t === 0) { const p = [15, 35, 45, 60, 75, 30][R(0, 5)], n = R(2, 20) * 20; return [p + "% of " + n, n * p / 100]; }
+  if (t === 1) { const a = R(13, 29), b = R(12, 25); return [a + " × " + b, a * b]; }
+  if (t === 2) { const a = R(250, 900), b = R(150, 900); return [a + " + " + b, a + b]; }
+  const a = R(13, 25); return [a + " squared", a * a];
+};
+function playSums() {
+  const lv = S.lvl.sums, ask = h("div", { class: "num sum", id: "sum-ask", "aria-live": "polite" }), typed = h("div", { class: "typed", id: "sum-typed", "aria-label": "Your answer" }), bar = h("i"), misses = [];
+  let cur = sum(lv), text = "", right = 0, skips = 0, over = false; const end = Date.now() + 60000;
+  const draw = () => { ask.textContent = cur[0]; typed.textContent = text; typed.className = "typed"; };
+  const nextSum = () => { cur = sum(lv); text = ""; draw(); };
+  const onKey = k => {
+    if (over) return;
+    if (k === "skip") { skips++; misses.push(cur[0] + " = " + cur[1]); return nextSum(); }
+    text = k === "back" ? text.slice(0, -1) : (text + k).slice(0, 6); typed.textContent = text;
+    if (+text === cur[1] && text !== "") { right++; typed.className = "typed ok"; document.getElementById("progress").textContent = right + " solved"; setTimeout(() => { if (!over) nextSum(); }, 160); }
+  };
+  const off = keys(onKey), tick = setInterval(() => {
+    const left = end - Date.now(); bar.style.width = clamp(left / 600, 0, 100) + "%";
+    if (left <= 0) { over = true; stop(); stop = null; finish("sums", Math.min(100, Math.round(right / 15 * 100)), right + " solved", misses.slice(0, 8), clamp(lv + clamp((right - 9) * 0.12 - skips * 0.1, -0.8, 0.8), 1, 10)); }
+  }, 200);
+  stop = () => { clearInterval(tick); off(); };
+  show(shell("sums", "0 solved", h("div", { class: "clock", role: "timer", "aria-label": "Time left" }, bar), h("section", { class: "q" }, ask, typed), pad(onKey)));
+  draw();
+}
+function playSpan() {
+  const lv = S.lvl.span, ask = h("div", { class: "num sum", id: "span-ask", "aria-live": "off" }), typed = h("div", { class: "typed", id: "span-typed", "aria-label": "Your answer" }), say1 = h("p", { class: "label", id: "span-say" });
+  let len = clamp(Math.round(3 + lv * 0.45), 3, 8), best = 0, strikes = 0, trial = 0, seq = "", text = "", open = false, timers = [];
+  const wait = (ms, f) => timers.push(setTimeout(f, ms));
+  const done = () => { stop(); stop = null; finish("span", Math.min(100, best * 10), best + " digits", [], clamp((lv + clamp((best - 3) * 1.5, 1, 10)) / 2, 1, 10)); };
+  const start = () => {
+    if (strikes >= 2 || trial >= 6) return done();
+    trial++; open = false; text = ""; typed.textContent = ""; typed.className = "typed"; seq = Array.from({ length: len }, () => R(0, 9)).join("");
+    document.getElementById("progress").textContent = len + " digits"; say1.textContent = "Watch"; ask.textContent = "";
+    [...seq].forEach((c, i) => { wait(500 + i * 950, () => { ask.textContent = c; }); wait(500 + i * 950 + 700, () => { ask.textContent = ""; }); });
+    wait(500 + len * 950, () => { open = true; say1.textContent = "Type the digits in order"; });
+  };
+  const onKey = k => {
+    if (!open || k === "skip") return;
+    text = k === "back" ? text.slice(0, -1) : text + k; typed.textContent = text;
+    if (text.length < seq.length) return;
+    open = false; const ok = text === seq; typed.className = "typed " + (ok ? "ok" : "no"); say1.textContent = ok ? "Right" : "It was " + seq;
+    if (ok) { best = Math.max(best, len); len = Math.min(12, len + 1); } else { strikes++; len = Math.max(3, len - 1); }
+    wait(ok ? 800 : 1800, start);
+  };
+  const off = keys(onKey);
+  stop = () => { timers.forEach(clearTimeout); off(); };
+  show(shell("span", len + " digits", h("section", { class: "q" }, say1, ask, typed), pad(onKey)));
+  start();
+}
+const PLAY = { spell: playSpell, gap: playGap, usage: playUsage, trim: playTrim, sums: playSums, span: playSpan };
+function play(game) { setPlaying(false); setPlaying(true); PLAY[game](); }
+
+// ---------- more material, written by Claude on request ----------
+let asker = null;
+(async () => { try { asker = window.claude && window.claude.use ? await window.claude.use("sample") : null; } catch (e) { asker = null; } const b = document.getElementById("more-btn"); if (b && asker) b.hidden = false; })();
+async function addFromClaude(button, out) {
+  if (!asker) return;
+  button.disabled = true; out.textContent = "Asking Claude for new material…";
+  const band = l => (l < 4 ? "everyday" : l < 7.5 ? "advanced" : "expert");
+  const have = [...SPELL, ...S.extra.spell].map(x => x[0]).join(", ");
+  try {
+    const got = await asker.json("Write new practice material for an adult improving spelling and vocabulary. Reply with only a JSON object with two keys. \"spell\": 12 objects {\"w\": a single lowercase English word of 5 to 14 letters that is often misspelled, no hyphen, no proper noun, spelled correctly, \"d\": its meaning in at most 8 plain words that do not contain the word}, level " + band(S.lvl.spell) + ", none of these: " + have + ". \"gap\": 8 objects {\"s\": a sentence of at most 16 words with exactly one gap written as ___ and enough context that only one word fits, \"a\": the single word that fits, \"x\": 3 wrong single words of the same part of speech that clearly do not fit}, level " + band(S.lvl.gap) + ".");
+    const lvS = S.lvl.spell < 4 ? 1 : S.lvl.spell < 7.5 ? 2 : 3, lvG = S.lvl.gap < 4 ? 1 : S.lvl.gap < 7.5 ? 2 : 3, known = new Set([...SPELL, ...S.extra.spell].map(x => x[0])), knownGap = new Set([...GAP, ...S.extra.gap].map(x => x[1]));
+    const words = (Array.isArray(got && got.spell) ? got.spell : []).filter(o => o && /^[a-z]{5,14}$/.test(o.w) && typeof o.d === "string" && o.d.length > 2 && o.d.length < 90 && !known.has(o.w)).map(o => [o.w, lvS, o.d.replace(/\.$/, "")]);
+    const gaps = (Array.isArray(got && got.gap) ? got.gap : []).filter(o => o && typeof o.s === "string" && o.s.split("___").length === 2 && o.s.length < 160 && /^[A-Za-z' -]{2,20}$/.test(o.a || "") && Array.isArray(o.x) && o.x.length === 3 && o.x.every(v => /^[A-Za-z' -]{2,20}$/.test(v || "") && v !== o.a) && !knownGap.has(o.a)).map(o => [o.s, o.a, o.x, lvG]);
+    S.extra.spell = [...S.extra.spell, ...words].slice(-150); S.extra.gap = [...S.extra.gap, ...gaps].slice(-100); save();
+    showBook(); document.getElementById("more-out").textContent = "Added " + words.length + " spellings and " + gaps.length + " vocabulary sentences.";
+  } catch (e) {
+    button.disabled = false; out.textContent = e && e.code === "rate_limited" ? "Claude is busy. Try again in a few minutes." : "Claude could not add material just now. Your built-in sets still work.";
+  }
+}
+
+// ---------- start ----------
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ S, tab }));
+const boot = d => { if (d && d.S && (d.S.updated || 0) > (S.updated || 0)) S = adopt(d.S); if (d && d.tab) tab = d.tab; render(); connect(); };
+if (hot && hot.ready) hot.ready(boot); else boot((hot && hot.data) || {});
+</script>
+</body>
+</html>

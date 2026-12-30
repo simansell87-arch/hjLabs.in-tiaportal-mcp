@@ -6,7 +6,7 @@ Guidance for Claude Code working in this repository.
 
 Daily Circuit: a personal, offline, single-user daily trainer for spelling, vocabulary, written usage, mental arithmetic and working memory. One Flutter codebase built for iPhone and Mac (on the MacBook Pro) and for Windows (on the Windows laptop).
 
-Read `docs/` in numeric order before changing anything. `docs/02-product-spec.md` and `docs/03-game-specs.md` are the source of truth for behaviour, `docs/07-experience-and-motion.md` for how it looks, moves and sounds, and `docs/08-advanced-engine.md` for difficulty, review scheduling and planning.
+Read `docs/` in numeric order before changing anything. `docs/02-product-spec.md` and `docs/03-game-specs.md` are the source of truth for behaviour, `docs/07-experience-and-motion.md` for how it looks, moves and sounds, `docs/08-advanced-engine.md` for difficulty, review scheduling and planning, and `docs/09-raising-intelligence.md` for what the app may claim and the features built on that evidence.
 
 ## Hard rules
 
@@ -20,7 +20,8 @@ Read `docs/` in numeric order before changing anything. `docs/02-product-spec.md
 8. **Motion comes from tokens.** Durations, curves and springs are defined once in `app/lib/ui/motion.dart`. No literal durations in feature code.
 9. **Reduced motion is a first-class mode.** Every animation has a cross-fade equivalent, and no information depends on an animation having played.
 10. **Performance budgets are acceptance criteria** (`docs/07-experience-and-motion.md` section 9). Measure in profile mode on real devices and record the numbers.
-11. **Owner sign-off gates.** Do not build events two to six before the owner approves the Dictation slice (M2).
+11. **Honest claims only.** Nothing in the app may claim more than `docs/09-raising-intelligence.md` supports. No promise of a higher IQ. Experimental features are labelled as such.
+12. **Owner sign-off gates.** Do not build events two to six before the owner approves the Dictation slice (M2).
 
 ## Commands
 

@@ -71,6 +71,10 @@ SQLite through drift. All primary keys are UUID strings so that data from two de
 | `ratings` | event, rating, answers, updated_utc | Player rating per event |
 | `item_stats` | item_id, difficulty, seen, right, updated_utc | Per-item difficulty and counts |
 | `mistakes` | attempt_id, tag | Classified kind of error per wrong attempt |
+| `decks`, `cards` | id, deck_id, front, back, source, added_utc | The Learn track's own material |
+| `confidence` | attempt_id, stated_pct | Stated confidence for calibration |
+| `daily_log` | day, sleep_hours, active | Optional sleep and activity log |
+| `checks` | id, at_utc, family, score, refresh_hz | Transfer check and Glance threshold results |
 | `carry` | event, item_id, added_utc | Items to bring back in bank-based events |
 | `day_plans` | day, events_json, created_utc | The plan fixed for each day |
 | `tokens` | id, day, kind (earned or used) | Rest tokens |

@@ -103,6 +103,8 @@ Six more events take the app from 6 to 12 and add two skills. Build them after t
 | Pairs | Memory | Learn name and role pairs, recall them after two other items | Typed | Generated from name and role lists |
 | Stress | Speaking | Tap the stressed syllable of a word, then hear it | Tap | Every item checked against a dictionary |
 
+Further events that come from the evidence review (Odds, Flaw, Sure, Glance, Chain) are specified in `09-raising-intelligence.md`.
+
 A microphone-based speaking event is **not** planned: speech recognition support on Windows was not confirmed in research.
 
 ## 10. Later: content written by Claude

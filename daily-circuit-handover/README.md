@@ -16,6 +16,7 @@ The app follows the **approach** of Elevate (a short daily session chosen for yo
 | `docs/06-content-guide.md` | Content schemas, authoring rules, what ships and how long it lasts |
 | `docs/07-experience-and-motion.md` | The quality bar: animation, sound, haptics, per-event presentation, performance budgets |
 | `docs/08-advanced-engine.md` | Per-item difficulty ratings, memory-model review scheduling, mistake analysis, six more events |
+| `docs/09-raising-intelligence.md` | What the evidence says can raise or protect intelligence, and the features built on it |
 | `docs/owner-notes.md` | A short sheet for you to fill in: open decisions and how the app should feel |
 | `CLAUDE.md` | Project instructions to place at the root of the new repository |
 | `prompts/mac-kickoff.md` | First message to give Claude Code on the MacBook Pro |
@@ -29,7 +30,7 @@ The app follows the **approach** of Elevate (a short daily session chosen for yo
 2. On the MacBook Pro: install the prerequisites in `docs/05-build-plan.md`, create an empty folder and Git repository, copy this package into it, start Claude Code there and paste `prompts/mac-kickoff.md`.
 3. Let it work milestone by milestone (M0 to M4). At M2 it builds one event to full quality and stops for you to play it and approve the standard. Push to GitHub after each milestone.
 4. On the Windows laptop: install the prerequisites, clone the repository, start Claude Code and paste `prompts/windows-kickoff.md` (M5).
-5. Back on the Mac for the iPhone install and widget (M6), six more events (M7), then content expansion (M8).
+5. Back on the Mac for the iPhone install and widget (M6), the further events and the evidence-based features (M7), then content expansion (M8).
 
 ## What has and has not been verified
 
@@ -38,4 +39,4 @@ The app follows the **approach** of Elevate (a short daily session chosen for yo
 
 ## The honest scope
 
-Practising spelling, vocabulary, usage and arithmetic makes you better at spelling, vocabulary, usage and arithmetic. The research found no good evidence that any brain-training app raises general intelligence (`docs/01-research.md` section 2). The app is designed around what does have support: producing answers from memory, spaced review of your own mistakes, and a routine tied to a fixed cue.
+Practising spelling, vocabulary, usage and arithmetic makes you better at spelling, vocabulary, usage and arithmetic. Nothing has been shown to reliably raise an adult's underlying general intelligence through an app. `docs/09-raising-intelligence.md` sets out what does have evidence, and the app builds on it: a Learn track for real study (the best-supported route), reasoning events on probability, argument flaws and calibration, a speed-of-processing event, a sleep log, and a four-weekly check on tasks you never practise to see whether anything is transferring. The app makes no claim beyond that document.

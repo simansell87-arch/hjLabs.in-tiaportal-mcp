@@ -8,7 +8,7 @@ A personal daily trainer for spelling, vocabulary, written usage, mental arithme
 
 **The bar:** it must feel better and more advanced than Elevate: animated, responsive, with sound, and with a smarter engine underneath. `07-experience-and-motion.md` and `08-advanced-engine.md` define that and are binding.
 
-**Not in scope:** leagues, friends, coins, ads, subscriptions, any claim of raising general intelligence.
+**Not in scope:** leagues, friends, coins, ads, subscriptions, and any claim not supported by `09-raising-intelligence.md` (in particular, no promise of a higher IQ).
 
 ## 2. The daily loop
 
@@ -48,6 +48,8 @@ Navigation: three destinations (Today, Skills, Notebook) plus Settings. Insights
 | Memory | Span | Typed digits | Generated |
 
 Full rules for each are in `03-game-specs.md`; how each looks and moves is in `07-experience-and-motion.md` section 6. Six more events (Recall, Echo, Ballpark, Shades, Pairs, Stress) follow in milestone 7: `08-advanced-engine.md` section 9.
+
+Milestone 7 also adds the evidence-based parts from `09-raising-intelligence.md`: a **Reasoning** skill (Odds, Flaw, Sure, and the optional Chain), a **Speed** skill (Glance, with a ten-week Speed block), the **Learn track** for the user's own study material, the sleep and activity log, the four-weekly **transfer check**, and the "What the evidence says" page.
 
 ## 5. Choosing the day's session
 
@@ -94,6 +96,7 @@ One level per event, 1.0 to 10.0 in steps of 0.1, starting at 3.0 or at the plac
 11. The performance budgets in `07-experience-and-motion.md` section 9 hold on each real device.
 12. With reduced motion on, every event is fully playable and nothing shakes, flies or scales.
 13. The owner has signed off the vertical slice (build plan M2) and each later event.
+14. Every claim shown in the app can be traced to `09-raising-intelligence.md`.
 
 ## 10. Later, not in version 1
 

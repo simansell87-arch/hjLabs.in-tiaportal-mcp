@@ -93,11 +93,18 @@ Accept: every product spec acceptance criterion passes on Windows; no change to 
 
 Accept: reminder and widget work on the phone with the app closed.
 
-### M7 Six more events (Mac, then a Windows check)
+### M7 More events and the evidence-based features (Mac, then a Windows check)
 
-- The events in `08-advanced-engine.md` section 9, one at a time, each with its content schema added to `06-content-guide.md` first.
+In this order, one at a time:
 
-Accept: each new event passes the same checks as M3 and the owner's sign-off.
+1. Reasoning events Odds, Flaw and Sure, with their content schemas added to `06-content-guide.md` first (`09-raising-intelligence.md` sections 3.2 to 3.4).
+2. The Learn track and its starter deck (3.1).
+3. Glance and the Speed block (3.5). Verify display timing in whole frames on each device first.
+4. Sleep and activity log, transfer check, and the evidence page (3.7 to 3.9).
+5. The six events in `08-advanced-engine.md` section 9.
+6. Chain, off by default (3.6).
+
+Accept: each new event passes the same checks as M3 and the owner's sign-off; every generated problem type has unit tests proving its answer; every Sure statement stores a source; no screen makes a claim missing from `09-raising-intelligence.md`.
 
 ### M8 Content expansion (either machine)
 

@@ -77,3 +77,7 @@ All items were written for this project. A script checked them for structure (wo
 ## Using Claude to draft more items
 
 Drafting with Claude is fine for milestone 8, with a person reviewing. Ask for small batches (20 at a time), give it this guide, the schema and the list of words already used, run the validator, then read every item. For spelling, check each word against a dictionary: a confidently misspelled "correct" word would teach the wrong thing.
+
+## Banks still to be defined
+
+The Reasoning events (Odds, Flaw, Sure), the Learn starter deck and the six events in `08-advanced-engine.md` section 9 have no content yet. Before building each, add its schema and validator checks to this guide. Rules that already apply: Odds answers are computed in code or verified by hand with the working stored in the item; every Sure statement stores a source and must not be something that changes over time; Flaw items include one sound argument in six.

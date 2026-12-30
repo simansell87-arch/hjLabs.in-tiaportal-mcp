@@ -32,6 +32,8 @@ Nothing here was checked inside the Elevate app itself. Where sources disagree, 
 
 - **How hard should it be?** Wilson et al. 2019 derive an optimal training accuracy of about 85% for simple two-choice learning in models. It has not been shown for adults learning spelling, so it is used here as a starting target that can be tuned. [S24]
 
+A fuller review of what can raise or protect intelligence, including trials reported in 2025 and 2026, is in `09-raising-intelligence.md`.
+
 **Design consequence [A]:**
 
 1. Train the real target skills directly: spelling, vocabulary, usage, concise writing, mental arithmetic. Improvement in those is the goal in itself. The app must not claim to raise general intelligence.
@@ -90,7 +92,6 @@ Package versions above are what search returned, not what is current. The build 
 - Elevate's individual games and screens. Deliberately not studied, to keep this app original. The owner has the app; this session could not and did not open it.
 - App Store or Microsoft Store submission rules. The plan is a personal build, not a store release.
 - Availability of the working name "Daily Circuit" as a trademark or store name.
-- More recent brain-training trials reported in 2025 and 2026 news. Section 2 rests on the 2016 review.
 
 ## Sources
 
